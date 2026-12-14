@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CalendarPlus, Printer, Trash, Undo2 } from "lucide-react";
 import { oppById } from "../../data/opportunities.ts";
-import { sphereById } from "../../data/spheres.ts";
+import { customBrief, sphereById } from "../../data/spheres.ts";
 import { steps } from "../../logic/match.ts";
 import { reminder } from "../../logic/message.ts";
 import { applyReply, empty, setStatus, statuses, summary, type Item } from "../../logic/plan.ts";
@@ -48,6 +48,7 @@ export default function Plan() {
         <p className="kicker">{t("Мой план", "Жоспарым")}</p>
         <h1 style={{ fontSize: "clamp(1.7rem, 5vw, 2.6rem)" }}>{t("Мои шаги в Актобе", "Ақтөбедегі қадамдарым")}</h1>
         <Profile />
+        <Experience />
         {got && <p className="card ok" role="status">{t("Совет наставника получен и добавлен в план.", "Тәлімгер кеңесі алынып, жоспарға қосылды.")}</p>}
         {bad && <p className="card warn" role="alert">{t("Ответная ссылка повреждена. Попроси наставника отправить её ещё раз.", "Жауап сілтемесі бүлінген. Тәлімгерден қайта жіберуін сұра.")}</p>}
         <div className="kpis">
@@ -152,6 +153,42 @@ function Profile() {
       </div>
       <p className="small">{grade} · {time} · {barrier}{answers.friends ? " · " + t("с другом", "досыммен") : ""}</p>
       <p className="small muted">{t("Сохранено на этом телефоне без имени и регистрации: так безопаснее для школьников.", "Осы телефонда атсыз және тіркелусіз сақталды: оқушылар үшін осылай қауіпсіздеу.")}</p>
+    </div>
+  );
+}
+
+const simNames: Record<string, [string, string]> = {
+  cargo: ["Симулятор логиста: груз и склад", "Логист симуляторы: жүк және қойма"],
+  studio: ["Симулятор IT-предпринимателя: заказы кофейни", "IT кәсіпкер симуляторы: кофехана тапсырыстары"],
+  desk: ["Симулятор брокера: лимит клиента", "Брокер симуляторы: клиент шегі"],
+};
+
+/**
+ * Finished trials as a small portfolio. A teacher told us students "have knowledge but no
+ * experience, nobody takes them because they are kids": this list is something concrete to show.
+ */
+function Experience() {
+  const { t, i } = useT();
+  const { done, drafts } = useApp();
+  if (!done.length) return null;
+  return (
+    <div className="card stack">
+      <h2 className="h3">{t("Мой опыт: пройденные пробы", "Менің тәжірибем: өткен сынамалар")}</h2>
+      <p className="small">{t("Это можно показать организации или учителю как первый опыт: распечатай план или перескажи, что сделал.", "Мұны ұйымға не мұғалімге алғашқы тәжірибе ретінде көрсетуге болады: жоспарды басып шығар не не істегеніңді айтып бер.")}</p>
+      <ul className="stack" style={{ listStyle: "none", padding: 0 }}>
+        {done.map((id) => {
+          if (simNames[id]) return <li key={id} className="small" style={{ color: "var(--ink)", fontWeight: 700 }}>✓ {simNames[id][i]}</li>;
+          const sphere = sphereById(id);
+          const brief = sphere?.brief ?? customBrief;
+          const d = drafts[id];
+          return (
+            <li key={id} className="card tint stack">
+              <p className="small" style={{ color: "var(--ink)", fontWeight: 800 }}>✓ {brief.artifact[i]} · {sphere ? sphere.name[i] : d?.p || t("своя профессия", "өз мамандығым")}</p>
+              {d?.a.map((ans, n) => ans.trim() && <p key={n} className="small"><b>{brief.prompts[n][i]}</b> {ans}</p>)}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
