@@ -1,11 +1,13 @@
+import Link from "next/link";
+
 export default function Missing() {
   return (
-    <main className="wrap solo">
+    <div className="stack">
       <h1>404</h1>
       <p>Страница не найдена. Бет табылмады.</p>
-      <a href="/" className="btn primary">
+      <Link href="/" className="btn">
         Qadam →
-      </a>
-    </main>
+      </Link>
+    </div>
   );
 }

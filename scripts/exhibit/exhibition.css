@@ -1,6 +1,0 @@
-.exhibition {max-width:76rem;margin:auto;padding:clamp(1rem,3vw,3rem);color:#173a34}
-.exhibition header,.exhibition footer {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.exhibition footer {margin-top:2rem;border-top:1px solid #bccdc6;padding:1.5rem 0;justify-content:flex-start}
-.simulation {max-width:48rem;margin:2rem auto;background:white;padding:clamp(1rem,4vw,3rem);border-radius:1rem}
-.simulation button,.simulation textarea {display:block;margin:.75rem 0;padding:.75rem;max-width:100%}
-.simulation textarea {width:100%}

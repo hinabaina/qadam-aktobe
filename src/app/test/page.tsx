@@ -1,324 +1,189 @@
 "use client";
-import { useState } from "react";
-import { LangSelect, Logo, message, rpc, useLang } from "../../ui/common";
-import { assessLocal } from "../../logic/survey";
-export default function Test() {
-  const loc = useLang(),
-    { t, lang } = loc;
-  const questions = [
-    t(
-      "Я хотел бы часто пользоваться Qadam.",
-      "Qadam қызметін жиі қолданғым келеді.",
-    ),
-    t(
-      "Сервис кажется неоправданно сложным.",
-      "Қызмет маған тым күрделі көрінді.",
-    ),
-    t("Сервисом легко пользоваться.", "Қызметті қолдану оңай."),
-    t(
-      "Мне понадобилась бы помощь технического специалиста.",
-      "Маған техникалық маманның көмегі қажет болар еді.",
-    ),
-    t(
-      "Разные части сервиса хорошо сочетаются.",
-      "Қызметтің түрлі бөліктері жақсы үйлескен.",
-    ),
-    t(
-      "В сервисе слишком много несогласованности.",
-      "Қызметте сәйкессіздік тым көп.",
-    ),
-    t(
-      "Большинство людей быстро научатся им пользоваться.",
-      "Адамдардың көбі оны тез үйренеді деп ойлаймын.",
-    ),
-    t("Сервис громоздкий и неудобный.", "Қызметті қолдану қолайсыз әрі ауыр."),
-    t(
-      "Я чувствовал себя уверенно при работе с сервисом.",
-      "Қызметті қолданғанда өзімді сенімді сезіндім.",
-    ),
-    t(
-      "Перед началом пришлось многому научиться.",
-      "Бастамас бұрын көп нәрсені үйренуге тура келді.",
-    ),
-  ];
-  const tasks = [
-    t(
-      "Выбрать профессию и пройти учебную смену.",
-      "Кәсіп таңдап, оқу ауысымын орындау.",
-    ),
-    t(
-      "Найти организацию, проверить источник и подготовить вопрос.",
-      "Ұйым тауып, дереккөзді тексеріп, сұрақ дайындау.",
-    ),
-    t(
-      "Показать работу по ссылке и найти следующий шаг после совета.",
-      "Жұмысты сілтемемен көрсетіп, кеңестен кейінгі қадамды табу.",
-    ),
-  ];
-  const [answers, setAnswers] = useState<number[]>(Array(10).fill(0)),
-    [agreed, setAgreed] = useState(false),
-    [busy, setBusy] = useState(false),
-    [err, fail] = useState(""),
-    [done, finish] = useState<number | null>(null);
-  const [key, setKey] = useState("");
-  const [pending, clock] = useState<number[]>([0, 0, 0]),
-    [times, record] = useState<number[]>([0, 0, 0]);
-  const ready = answers.every((n) => n > 0);
-  const pair = (name: string, title: string) => (
-    <label className="column">
-      {title}
-      <select name={name} required defaultValue="">
-        <option value="" disabled>
-          {t("Выбрать", "Таңдау")}
-        </option>
-        <option value="1">
-          {t(
-            "Назвал проверяемую организацию",
-            "Тексеруге болатын ұйымды атады",
-          )}
-        </option>
-        <option value="0">{t("Не назвал", "Атай алмады")}</option>
-      </select>
-    </label>
-  );
+import { useEffect, useState } from "react";
+import { Check, Copy, Play, Square } from "lucide-react";
+import { sus, susItems } from "../../logic/sus.ts";
+import { download, useT } from "../../ui/app";
+
+/**
+ * Observer form for user tests. Nothing leaves the device: the observer copies
+ * the generated rows into docs/USER-TESTING-JOURNAL.md.
+ */
+type Outcome = "" | "сам" | "с подсказкой" | "нет";
+type Session = {
+  code: string;
+  role: string;
+  lang: string;
+  device: string;
+  before: string;
+  after: string;
+  tasks: { outcome: Outcome; sec: number; note: string }[];
+  sus: number[];
+};
+const KEY = "qadam.observer.v1";
+const tasks = [
+  "Найди в Qadam место в Актобе по своему интересу и открой его карточку",
+  "Подготовь сообщение этому месту и отметь, что отправил(а)",
+  "Сделай мини-пробу и создай ссылку для наставника",
+];
+const blank = (): Session => ({
+  code: "",
+  role: "",
+  lang: "ru",
+  device: "",
+  before: "",
+  after: "",
+  tasks: tasks.map(() => ({ outcome: "", sec: 0, note: "" })),
+  sus: Array(10).fill(0),
+});
+
+export default function Observer() {
+  const { t, i } = useT();
+  const [s, setS] = useState<Session>(blank);
+  const [saved, setSaved] = useState<Session[]>([]);
+  const [timer, setTimer] = useState<{ task: number; start: number } | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+      if (Array.isArray(raw)) queueMicrotask(() => setSaved(raw));
+    } catch {}
+  }, []);
+
+  const score = sus(s.sus);
+  const set = (patch: Partial<Session>) => setS((x) => ({ ...x, ...patch }));
+  const setTask = (n: number, patch: Partial<Session["tasks"][number]>) =>
+    setS((x) => ({ ...x, tasks: x.tasks.map((tk, k) => (k === n ? { ...tk, ...patch } : tk)) }));
+
+  const rows = (list: Session[]) =>
+    [
+      "| Код | Роль, возраст | Язык, устройство | Задача | Справился | Время, с | Что мешало |",
+      "| --- | --- | --- | --- | --- | --- | --- |",
+      ...list.flatMap((x) =>
+        x.tasks.map((tk, n) => `| ${x.code} | ${x.role} | ${x.lang}, ${x.device} | ${n + 1}. ${tasks[n]} | ${tk.outcome || "—"} | ${tk.sec || "—"} | ${tk.note.replace(/\|/g, "/") || "—"} |`),
+      ),
+      "",
+      "| Код | Назвал организацию ДО | ПОСЛЕ | SUS |",
+      "| --- | --- | --- | --- |",
+      ...list.map((x) => `| ${x.code} | ${x.before || "—"} | ${x.after || "—"} | ${sus(x.sus) ?? "нет оценки"} |`),
+    ].join("\n");
+
+  const all = [...saved, ...(s.code ? [s] : [])];
+  const scores = saved.map((x) => sus(x.sus)).filter((x): x is number => x !== null);
+
   return (
-    <>
-      <header>
-        <div className="wrap top">
-          <Logo />
-          <LangSelect loc={loc} />
+    <div className="stack-lg" style={{ maxWidth: 820 }}>
+      <section className="stack">
+        <p className="kicker">{t("Для наблюдателя", "Бақылаушыға")}</p>
+        <h1 style={{ fontSize: "clamp(1.6rem, 5vw, 2.4rem)" }}>{t("Журнал теста с пользователем", "Пайдаланушымен тест журналы")}</h1>
+        <p>
+          {t(
+            "Откройте эту страницу на своём устройстве, а Qadam дайте участнику на его телефоне. Имена, школы и телефоны не записывайте: только код вроде У1. Данные остаются в этом браузере.",
+            "Бұл бетті өз құрылғыңызда ашыңыз, ал Qadam-ды қатысушыға өз телефонында беріңіз. Аттарды, мектептерді, телефондарды жазбаңыз: тек У1 сияқты код. Деректер осы браузерде қалады.",
+          )}
+        </p>
+      </section>
+
+      <section className="card stack">
+        <h3>1. {t("Участник", "Қатысушы")}</h3>
+        <div className="grid two">
+          <label className="field"><span>{t("Код (без имени)", "Код (атсыз)")}</span><input type="text" value={s.code} maxLength={10} onChange={(e) => set({ code: e.target.value })} placeholder="У1" /></label>
+          <label className="field"><span>{t("Роль и возраст", "Рөлі мен жасы")}</span><input type="text" value={s.role} maxLength={60} onChange={(e) => set({ role: e.target.value })} placeholder={t("школьник, 15 лет, 9 класс", "оқушы, 15 жас, 9 сынып")} /></label>
+          <label className="field"><span>{t("Язык интерфейса", "Интерфейс тілі")}</span>
+            <select value={s.lang} onChange={(e) => set({ lang: e.target.value })}><option value="ru">ru</option><option value="kk">kk</option></select>
+          </label>
+          <label className="field"><span>{t("Устройство", "Құрылғы")}</span><input type="text" value={s.device} maxLength={60} onChange={(e) => set({ device: e.target.value })} placeholder="Android, Samsung A05" /></label>
         </div>
-      </header>
-      <main className="wrap narrow">
-        <div className="page-title">
-          <span className="eyebrow">
-            {t("Добровольный тест", "Ерікті сынақ")}
-          </span>
-          <h1>{t("Лист наблюдателя", "Бақылау парағы")}</h1>
-          <p>
-            {t(
-              "Одна запись на человека. Нужны согласие и реальный тест. Не вводи имя, школу и контакты. Фиксируй возрастную группу, роль и замечания отдельно в обезличенном журнале.",
-              "Бір адамға бір жазба. Нақты сынақ пен келісім қажет. Аты-жөн, мектеп, байланыс жазба. Жас тобын, рөлін және пікірін аты-жөнсіз бөлек журналда белгіле.",
-            )}
-          </p>
-        </div>
-        {done !== null ? (
-          <div className="normal stack">
-            <h2>
-              {t("Сохранено", "Сақталды")} · SUS {done}/100
-            </h2>
-            <p>
-              {t(
-                "Баллы анкеты не являются оценкой жюри. Для следующего участника используй чистый профиль браузера.",
-                "Сауалнама ұпайы қазылардың бағасы емес. Келесі қатысушыға таза браузер профилін қолдан.",
+        <label className="field">
+          <span>{t("ДО показа: «Куда конкретно в Актобе ты мог(ла) бы обратиться по этой профессии в ближайшие 7 дней?» Запишите название или «не знаю».", "Көрсетпес БҰРЫН: «Ақтөбеде осы мамандық бойынша алдағы 7 күнде нақты қайда жүгінер едің?» Атауын не «білмеймін» деп жазыңыз.")}</span>
+          <input type="text" value={s.before} maxLength={120} onChange={(e) => set({ before: e.target.value })} />
+        </label>
+      </section>
+
+      <section className="card stack">
+        <h3>2. {t("Задания (без подсказок)", "Тапсырмалар (көмексіз)")}</h3>
+        {tasks.map((task, n) => (
+          <div key={n} className="card tint stack">
+            <p style={{ color: "var(--ink)", fontWeight: 700 }}>{n + 1}. {task}</p>
+            <div className="btns">
+              {timer?.task === n ? (
+                <button className="btn sm accent" onClick={() => { setTask(n, { sec: Math.round((Date.now() - timer.start) / 1000) }); setTimer(null); }}>
+                  <Square size={14} aria-hidden />{t("Стоп", "Тоқта")}
+                </button>
+              ) : (
+                <button className="btn sm" disabled={!!timer} onClick={() => setTimer({ task: n, start: Date.now() })}>
+                  <Play size={14} aria-hidden />{t("Старт", "Бастау")}
+                </button>
               )}
-            </p>
-            <a href="/test">{t("Новая запись", "Жаңа жазба")}</a>
-          </div>
-        ) : (
-          <form
-            className="stack"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const form = new FormData(e.currentTarget);
-              if (!ready || !agreed || busy) return;
-              const id =
-                key ||
-                btoa(
-                  String.fromCharCode(
-                    ...crypto.getRandomValues(new Uint8Array(18)),
-                  ),
-                )
-                  .replaceAll("+", "-")
-                  .replaceAll("/", "_");
-              setKey(id);
-              setBusy(true);
-              fail("");
-              const res = await rpc({
-                op: "survey",
-                lang,
-                answers,
-                key: id,
-                pin: form.get("pin"),
-                round: +String(form.get("round")),
-                before: +String(form.get("before")),
-                after: +String(form.get("after")),
-                tasks: tasks.map((_, i) => [
-                  +String(form.get("outcome" + i)),
-                  times[i],
-                ]),
-                agree: true,
-              });
-              setBusy(false);
-              if (res.error) fail(res.error);
-              else finish(res.sus ?? null);
-            }}
-          >
-            <section className="normal stack">
-              <h2>{t("До показа", "Көрсетуден бұрын")}</h2>
-              <label className="column">
-                {t("Раунд", "Кезең")}
-                <select name="round">
-                  <option>1</option>
-                  <option>2</option>
-                </select>
+              <label className="small" style={{ fontWeight: 700 }}>
+                {t("Секунды", "Секунд")}{" "}
+                <input type="number" min={0} value={s.tasks[n].sec || ""} onChange={(e) => setTask(n, { sec: Number(e.target.value) })} style={{ width: 90, padding: 6 }} />
               </label>
-              <p>
-                {t(
-                  "Куда конкретно в Актобе ты мог бы обратиться по этой профессии в ближайшие семь дней? Не подсказывай названия. После теста задай тот же вопрос с закрытым сайтом.",
-                  "Алдағы жеті күнде осы мамандық бойынша Ақтөбеде нақты қайда хабарласа аласың? Атауын айтпа. Сынақтан кейін сайтты жауып, осы сұрақты қайта қой.",
-                )}
-              </p>
-              {pair("before", t("До пробы", "Сынамаға дейін"))}
-            </section>
-            {tasks.map((task, i) => (
-              <section className="normal stack" key={i}>
-                <span className="eyebrow">
-                  {t("Задание", "Тапсырма")} 0{i + 1}
-                </span>
-                <h2>{task}</h2>
-                <div className="row wrapline">
-                  <button
-                    className="btn outline"
-                    type="button"
-                    onClick={() => {
-                      if (pending[i])
-                        record(
-                          times.map((v, k) =>
-                            i === k
-                              ? Math.max(
-                                  1,
-                                  Math.round((Date.now() - pending[i]) / 1000),
-                                )
-                              : v,
-                          ),
-                        );
-                      clock(
-                        pending.map((v, k) =>
-                          i === k ? (v ? 0 : Date.now()) : v,
-                        ),
-                      );
-                    }}
-                  >
-                    {pending[i]
-                      ? t("Остановить таймер", "Таймерді тоқтату")
-                      : t("Начать отсчёт", "Уақытты бастау")}
-                  </button>
-                  <label className="column">
-                    {t("Секунды", "Секунд")}
-                    <input
-                      type="number"
-                      value={times[i] || ""}
-                      onChange={(e) =>
-                        record(
-                          times.map((v, k) => (i === k ? +e.target.value : v)),
-                        )
-                      }
-                      required
-                      min="1"
-                      max="3600"
-                    />
-                  </label>
-                </div>
-                <label className="column">
-                  {t("Результат", "Нәтиже")}
-                  <select required name={"outcome" + i} defaultValue="">
-                    <option disabled value="">
-                      {t("Выбрать", "Таңдау")}
-                    </option>
-                    <option value="2">
-                      {t("Самостоятельно", "Өз бетінше")}
-                    </option>
-                    <option value="1">{t("С подсказкой", "Көмекпен")}</option>
-                    <option value="0">
-                      {t("Не справился", "Орындай алмады")}
-                    </option>
-                  </select>
+            </div>
+            <div className="choices">
+              {(["сам", "с подсказкой", "нет"] as Outcome[]).map((o) => (
+                <label className="choice" key={o}>
+                  <input type="radio" name={"o" + n} checked={s.tasks[n].outcome === o} onChange={() => setTask(n, { outcome: o })} />
+                  <span>{o}</span>
                 </label>
-              </section>
-            ))}
-            <section className="normal stack">
-              <h2>{t("После показа", "Көрсеткеннен кейін")}</h2>
-              {pair("after", t("Без подсказки", "Көмексіз"))}
-            </section>
-            <section className="normal stack">
-              <h2>{t("Удобство · SUS", "Қолайлылық · SUS")}</h2>
-              <p>
-                {t(
-                  "Заполняет участник. 1 — совсем не согласен, 5 — полностью согласен.",
-                  "Қатысушы толтырады. 1 — мүлде келіспеймін, 5 — толық келісемін.",
-                )}
-              </p>
-              {questions.map((q, i) => (
-                <fieldset key={i}>
-                  <legend>
-                    {i + 1}. {q}
-                  </legend>
-                  <div className="scale">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <label key={n}>
-                        <input
-                          type="radio"
-                          name={"q" + i}
-                          value={n}
-                          required
-                          checked={answers[i] === n}
-                          onChange={() =>
-                            setAnswers(answers.map((v, k) => (i === k ? n : v)))
-                          }
-                        />
-                        {n}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
               ))}
-              {ready && (
-                <p role="status" className="notice">
-                  {t("Локальный результат", "Жергілікті нәтиже")}:{" "}
-                  {assessLocal(answers)}/100
-                </p>
-              )}
-              <label className="column">
-                {t(
-                  "PIN наблюдателя, если настроен",
-                  "Бақылаушы PIN коды, орнатылса",
-                )}
-                <input
-                  type="password"
-                  name="pin"
-                  autoComplete="off"
-                  maxLength={80}
-                />
-              </label>
-              <label className="check">
-                <input
-                  required
-                  type="checkbox"
-                  checked={agreed}
-                  onChange={(e) => setAgreed(e.target.checked)}
-                />
-                {t(
-                  "Получены необходимые согласия на анонимную запись языка, раунда, замеров, успеха, времени и итогового SUS на сервере до 90 дней. Это не демонстрация.",
-                  "Серверде тіл, кезең, өлшемдер, нәтиже, уақыт және қорытынды SUS ұпайын 90 күнге дейін аты-жөнсіз сақтауға қажетті келісім алынды. Бұл демо емес.",
-                )}
-              </label>
-              {err && (
-                <p className="alert" role="alert">
-                  {message(err, lang)}
-                </p>
-              )}
-              <button
-                className="btn primary"
-                type="submit"
-                disabled={!ready || !agreed || busy || pending.some(Boolean)}
-              >
-                {t("Записать результат", "Нәтижені сақтау")}
-              </button>
-            </section>
-          </form>
-        )}
-      </main>
-    </>
+            </div>
+            <input type="text" value={s.tasks[n].note} maxLength={160} onChange={(e) => setTask(n, { note: e.target.value })} placeholder={t("Что мешало, где запнулся", "Не кедергі болды, қай жерде тоқтады")} aria-label={t("Что мешало", "Не кедергі болды")} />
+          </div>
+        ))}
+        <label className="field">
+          <span>{t("ПОСЛЕ: тот же вопрос про организацию в Актобе", "КЕЙІН: Ақтөбедегі ұйым туралы сол сұрақ")}</span>
+          <input type="text" value={s.after} maxLength={120} onChange={(e) => set({ after: e.target.value })} />
+        </label>
+      </section>
+
+      <section className="card stack">
+        <h3>3. SUS: {t("участник отвечает от 1 (не согласен) до 5 (согласен)", "қатысушы 1-ден (келіспеймін) 5-ке (келісемін) дейін жауап береді")}</h3>
+        {susItems.map((q, n) => (
+          <fieldset key={n} className="stack">
+            <legend className="small">{n + 1}. {q[i]}</legend>
+            <div className="choices">
+              {[1, 2, 3, 4, 5].map((v) => (
+                <label className="choice" key={v}>
+                  <input type="radio" name={"sus" + n} checked={s.sus[n] === v} onChange={() => set({ sus: s.sus.map((x, k) => (k === n ? v : x)) })} />
+                  <span>{v}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <p style={{ color: "var(--ink)", fontWeight: 800 }}>SUS: {score ?? t("ответьте на все 10", "10-ына да жауап беріңіз")}</p>
+      </section>
+
+      <section className="btns">
+        <button
+          className="btn accent"
+          disabled={!s.code.trim()}
+          onClick={() => {
+            const next = [...saved, s];
+            setSaved(next);
+            localStorage.setItem(KEY, JSON.stringify(next));
+            setS(blank());
+          }}
+        >
+          <Check size={18} aria-hidden />{t("Сохранить участника", "Қатысушыны сақтау")}
+        </button>
+      </section>
+
+      <section className="card stack">
+        <h3>{t("Итог", "Қорытынды")}: {saved.length} {t("участн.", "қатысушы")}{scores.length ? ", SUS " + (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : ""}</h3>
+        <p className="small">{t("Скопируйте таблицы в docs/USER-TESTING-JOURNAL.md.", "Кестелерді docs/USER-TESTING-JOURNAL.md файлына көшіріңіз.")}</p>
+        <pre className="msg" style={{ overflowX: "auto", fontSize: "0.78rem" }}>{rows(all)}</pre>
+        <div className="btns">
+          <button className="btn sm" onClick={async () => { try { await navigator.clipboard.writeText(rows(all)); setCopied(true); } catch {} }}>
+            {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}{t("Копировать", "Көшіру")}
+          </button>
+          <button className="btn sm ghost" onClick={() => download("qadam-tests.md", rows(all), "text/markdown")}>{t("Скачать .md", ".md жүктеу")}</button>
+          <button className="btn sm ghost" onClick={() => { if (confirm(t("Удалить всех участников из этого браузера?", "Барлық қатысушыны осы браузерден өшіру керек пе?"))) { setSaved([]); localStorage.removeItem(KEY); } }}>
+            {t("Очистить", "Тазалау")}
+          </button>
+        </div>
+      </section>
+    </div>
   );
 }

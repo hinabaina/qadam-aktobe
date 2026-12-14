@@ -1,36 +1,14 @@
-const policy = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" +
-    (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "base-uri 'none'",
-  "form-action 'self'",
-].join("; ");
+// Static export: the whole site is HTML, CSS and JS files, so it runs on any static
+// hosting (GitHub Pages) without a server or database. Set NEXT_PUBLIC_BASE_PATH
+// when the site lives in a sub-folder, e.g. /qadam-aktobe on GitHub Pages.
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const config = {
+  output: "export",
+  basePath: base,
+  trailingSlash: true,
   poweredByHeader: false,
   devIndicators: false,
+  images: { unoptimized: true },
   experimental: { cpus: 2 },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "Content-Security-Policy", value: policy },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "no-referrer" },
-          {
-            key: "Permissions-Policy",
-            value: "geolocation=(), microphone=(), camera=(), payment=()",
-          },
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-        ],
-      },
-    ];
-  },
 };
 export default config;

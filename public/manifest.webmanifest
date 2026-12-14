@@ -1,0 +1,12 @@
+{
+  "name": "Qadam · Возможности Актобе",
+  "short_name": "Qadam",
+  "description": "Местные возможности для школьников Актобе",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#133532",
+  "lang": "ru",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
