@@ -24,6 +24,8 @@ export type Opportunity = {
   email?: string;
   instagram?: string;
   website: string;
+  /** Whose phone or account it is, when not the place itself (e.g. the culture department). */
+  via?: Pair;
   source: string;
   checked: string;
 };

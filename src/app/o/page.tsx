@@ -92,6 +92,11 @@ function Opp() {
 
       <section className="card stack">
         <h2 className="h3">{t("Контакты", "Байланыс")}</h2>
+        {o.via && (
+          <p className="small card tint" style={{ color: "var(--ink)" }}>
+            {t("Телефон и Instagram ниже принадлежат организации:", "Төмендегі телефон мен Instagram мына ұйымға тиесілі:")} <b>{o.via[i]}</b>. {t("Попроси соединить или передать вопрос.", "Қосуды не сұрағыңды жеткізуді өтін.")}
+          </p>
+        )}
         {o.address && <p className="contact"><MapPin size={18} aria-hidden />{t("Актобе", "Ақтөбе")}, {o.address}</p>}
         {o.phone && <a className="contact" href={telLink(o.phone)}><Phone size={18} aria-hidden />{o.phone}</a>}
         {o.email && <a className="contact" href={"mailto:" + o.email}><Mail size={18} aria-hidden />{o.email}</a>}
