@@ -9,14 +9,18 @@ import type { Opportunity } from "../logic/match.ts";
  */
 const D = "2026-12-14";
 const culture = "https://www.gov.kz/org/aktobe-arhiv/activities/7105?lang=ru";
-const sport = "https://www.gov.kz/memleket/entities/aktobe-sport/documents/details/225154?lang=ru";
+const sport =
+  "https://www.gov.kz/memleket/entities/aktobe-sport/documents/details/225154?lang=ru";
 
 export const opportunities: Opportunity[] = [
   {
     id: "aqtobe-it-hub",
     sphere: "it",
     also: ["creative_design", "engineering"],
-    name: ["Aqtobe IT Hub при Актюбинском высшем политехническом колледже", "Ақтөбе жоғары политехникалық колледжіндегі Aqtobe IT Hub"],
+    name: [
+      "Aqtobe IT Hub при Актюбинском высшем политехническом колледже",
+      "Ақтөбе жоғары политехникалық колледжіндегі Aqtobe IT Hub",
+    ],
     kind: "course",
     what: [
       "Бесплатное обучение для школьников и студентов: веб-программирование, компьютерная графика, 3D-моделирование. Условия набора уточняй в колледже.",
@@ -24,14 +28,18 @@ export const opportunities: Opportunity[] = [
     ],
     free: true,
     website: "https://ahpc.edu.kz/",
-    source: "https://24.kz/ru/news/ai-and-digitalization/802052-sovremennyj-obrazovatelnyj-tsentr-poyavilsya-v-aktobe",
+    source:
+      "https://24.kz/ru/news/ai-and-digitalization/802052-sovremennyj-obrazovatelnyj-tsentr-poyavilsya-v-aktobe",
     checked: D,
   },
   {
     id: "itstep-aktobe",
     sphere: "it",
     also: ["creative_design"],
-    name: ["Компьютерная академия IT STEP, Актобе", "IT STEP компьютерлік академиясы, Ақтөбе"],
+    name: [
+      "Компьютерная академия IT STEP, Актобе",
+      "IT STEP компьютерлік академиясы, Ақтөбе",
+    ],
     kind: "course",
     what: [
       "Платные курсы программирования и дизайна для школьников, есть пробные уроки и консультация по выбору профессии.",
@@ -66,7 +74,10 @@ export const opportunities: Opportunity[] = [
     id: "aktobe-digital",
     sphere: "it",
     also: ["public_service_law"],
-    name: ["Управление цифровых технологий Актюбинской области", "Ақтөбе облысының цифрлық технологиялар басқармасы"],
+    name: [
+      "Управление цифровых технологий Актюбинской области",
+      "Ақтөбе облысының цифрлық технологиялар басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить, как устроена работа с данными и IT-проектами в госсекторе региона.",
@@ -78,14 +89,18 @@ export const opportunities: Opportunity[] = [
     email: "informatization@aktobe.gov.kz",
     instagram: "sifrlyq.aqtobe",
     website: "https://www.gov.kz/memleket/entities/aktobe-digital?lang=ru",
-    source: "https://www.gov.kz/memleket/entities/aktobe-digital/contacts?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-digital/contacts?lang=ru",
     checked: D,
   },
   {
     id: "energy-department",
     sphere: "engineering",
     also: ["construction_city"],
-    name: ["Управление энергетики и ЖКХ Актюбинской области", "Ақтөбе облысының энергетика және ТКШ басқармасы"],
+    name: [
+      "Управление энергетики и ЖКХ Актюбинской области",
+      "Ақтөбе облысының энергетика және ТКШ басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить о профессиях в энергетике и газоснабжении региона и о том, где этому учат.",
@@ -96,14 +111,18 @@ export const opportunities: Opportunity[] = [
     phone: "+7 (7132) 74-75-18",
     instagram: "energetika.aktobe",
     website: "https://www.gov.kz/memleket/entities/aktobe-energy?lang=ru",
-    source: "https://www.gov.kz/memleket/entities/aktobe-energy/contacts?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-energy/contacts?lang=ru",
     checked: D,
   },
   {
     id: "zkmu",
     sphere: "medicine",
     also: ["science_ecology"],
-    name: ["Западно-Казахстанский медицинский университет им. М. Оспанова", "М. Оспанов атындағы Батыс Қазақстан медицина университеті"],
+    name: [
+      "Западно-Казахстанский медицинский университет им. М. Оспанова",
+      "М. Оспанов атындағы Батыс Қазақстан медицина университеті",
+    ],
     kind: "mentor_talk",
     what: [
       "Позвонить в приёмную комиссию и спросить про медицинские специальности и мероприятия для будущих абитуриентов.",
@@ -121,7 +140,10 @@ export const opportunities: Opportunity[] = [
   {
     id: "health-department",
     sphere: "medicine",
-    name: ["Управление здравоохранения Актюбинской области", "Ақтөбе облысының денсаулық сақтау басқармасы"],
+    name: [
+      "Управление здравоохранения Актюбинской области",
+      "Ақтөбе облысының денсаулық сақтау басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить, в каких медицинских организациях города бывают профориентационные встречи для школьников.",
@@ -133,14 +155,18 @@ export const opportunities: Opportunity[] = [
     email: "densaulyk@aktobe.gov.kz",
     instagram: "aqtobe_densaulyq_basqarmasy_",
     website: "https://www.gov.kz/memleket/entities/aktobe-densaulyk?lang=ru",
-    source: "https://www.gov.kz/memleket/entities/aktobe-densaulyk/contacts?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-densaulyk/contacts?lang=ru",
     checked: D,
   },
   {
     id: "red-crescent",
     sphere: "volunteering_social",
     also: ["medicine"],
-    name: ["Красный Полумесяц, Актюбинский областной филиал", "Қызыл Жарты Ай, Ақтөбе облыстық филиалы"],
+    name: [
+      "Красный Полумесяц, Актюбинский областной филиал",
+      "Қызыл Жарты Ай, Ақтөбе облыстық филиалы",
+    ],
     kind: "volunteering",
     what: [
       "Спросить о волонтёрстве и курсах первой помощи. Условия для несовершеннолетних уточняй в филиале.",
@@ -158,7 +184,10 @@ export const opportunities: Opportunity[] = [
     id: "internal-policy",
     sphere: "volunteering_social",
     also: ["public_service_law"],
-    name: ["Управление внутренней политики Актюбинской области", "Ақтөбе облысының ішкі саясат басқармасы"],
+    name: [
+      "Управление внутренней политики Актюбинской области",
+      "Ақтөбе облысының ішкі саясат басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Спросить, как школьнику подключиться к молодёжным и волонтёрским инициативам области.",
@@ -170,14 +199,18 @@ export const opportunities: Opportunity[] = [
     email: "a.aktobeuvp@aktobe.gov.kz",
     instagram: "aqtobe_saiasat",
     website: "https://www.gov.kz/memleket/entities/aktobe-sayasat?lang=ru",
-    source: "https://www.gov.kz/memleket/entities/aktobe-sayasat/contacts?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-sayasat/contacts?lang=ru",
     checked: D,
   },
   {
     id: "zhubanov-university",
     sphere: "education",
     also: ["science_ecology", "public_service_law"],
-    name: ["Актюбинский региональный университет им. К. Жубанова", "Қ. Жұбанов атындағы Ақтөбе өңірлік университеті"],
+    name: [
+      "Актюбинский региональный университет им. К. Жубанова",
+      "Қ. Жұбанов атындағы Ақтөбе өңірлік университеті",
+    ],
     kind: "mentor_talk",
     what: [
       "Написать в отдел приёма и профориентации: какие специальности есть в Актобе и бывают ли встречи для школьников.",
@@ -194,7 +227,10 @@ export const opportunities: Opportunity[] = [
   {
     id: "humanitarian-college",
     sphere: "education",
-    name: ["Актюбинский высший гуманитарный колледж", "Ақтөбе жоғары гуманитарлық колледжі"],
+    name: [
+      "Актюбинский высший гуманитарный колледж",
+      "Ақтөбе жоғары гуманитарлық колледжі",
+    ],
     kind: "mentor_talk",
     what: [
       "Позвонить и спросить про специальности колледжа, например «учитель начальных классов».",
@@ -212,14 +248,20 @@ export const opportunities: Opportunity[] = [
     id: "planetarium-urker",
     sphere: "science_ecology",
     also: ["education"],
-    name: ["Актюбинский планетарий, кружок астрономии «Үркер»", "Ақтөбе планетарийі, «Үркер» астрономия үйірмесі"],
+    name: [
+      "Актюбинский планетарий, кружок астрономии «Үркер»",
+      "Ақтөбе планетарийі, «Үркер» астрономия үйірмесі",
+    ],
     kind: "club",
     what: [
       "С 2006 года при планетарии работает кружок астрономии, его участники выступают на соревнованиях. Контактов на странице нет: спроси о записи через управление культуры.",
       "Планетарийде 2006 жылдан бері астрономия үйірмесі жұмыс істейді, оның мүшелері жарыстарға қатысады. Бетте байланыс жоқ: жазылу туралы мәдениет басқармасы арқылы сұра.",
     ],
     free: null,
-    via: ["Управление культуры Актюбинской области", "Ақтөбе облысының мәдениет басқармасы"],
+    via: [
+      "Управление культуры Актюбинской области",
+      "Ақтөбе облысының мәдениет басқармасы",
+    ],
     phone: "+7 (7132) 74-75-24",
     instagram: "aqtobe.madeniet",
     website: "https://www.gov.kz/org/aktobe-arhiv/activities/7256?lang=ru",
@@ -230,7 +272,10 @@ export const opportunities: Opportunity[] = [
     id: "aktobe-museum",
     sphere: "culture_arts",
     also: ["tourism_service", "education"],
-    name: ["Областной историко-краеведческий музей", "Облыстық тарихи-өлкетану музейі"],
+    name: [
+      "Областной историко-краеведческий музей",
+      "Облыстық тарихи-өлкетану музейі",
+    ],
     kind: "open_day",
     what: [
       "Музеи области ежегодно проводят экскурсии и дни открытых дверей к Международному дню музеев (18 мая). Можно спросить, как хранитель описывает экспонат.",
@@ -246,14 +291,20 @@ export const opportunities: Opportunity[] = [
     id: "drama-theatre",
     sphere: "culture_arts",
     also: ["media"],
-    name: ["Областной театр драмы им. Т. Ахтанова", "Т. Ахтанов атындағы облыстық драма театры"],
+    name: [
+      "Областной театр драмы им. Т. Ахтанова",
+      "Т. Ахтанов атындағы облыстық драма театры",
+    ],
     kind: "mentor_talk",
     what: [
       "Казахская и русская труппы, около 10 премьер в год. Спросить через управление культуры о встрече с актёрами или постановочной частью.",
       "Қазақ және орыс труппалары, жылына 10-ға жуық премьера. Мәдениет басқармасы арқылы актерлермен не қойылым бөлімімен кездесу туралы сұрау.",
     ],
     free: null,
-    via: ["Управление культуры Актюбинской области", "Ақтөбе облысының мәдениет басқармасы"],
+    via: [
+      "Управление культуры Актюбинской области",
+      "Ақтөбе облысының мәдениет басқармасы",
+    ],
     phone: "+7 (7132) 74-75-24",
     instagram: "aqtobe.madeniet",
     website: culture,
@@ -271,7 +322,10 @@ export const opportunities: Opportunity[] = [
       "1985 жылдан бері жұмыс істейтін театр, екі тілде 18-ден астам қойылым. Қуыршақшы мен театр суретшісінің мамандығы туралы сұрау.",
     ],
     free: null,
-    via: ["Управление культуры Актюбинской области", "Ақтөбе облысының мәдениет басқармасы"],
+    via: [
+      "Управление культуры Актюбинской области",
+      "Ақтөбе облысының мәдениет басқармасы",
+    ],
     phone: "+7 (7132) 74-75-24",
     instagram: "aqtobe.madeniet",
     website: culture,
@@ -282,7 +336,10 @@ export const opportunities: Opportunity[] = [
     id: "philharmonic",
     sphere: "culture_arts",
     also: ["tourism_service"],
-    name: ["Областная филармония им. Г. Жубановой («Өнер орталығы»)", "Ғ. Жұбанова атындағы облыстық филармония («Өнер орталығы»)"],
+    name: [
+      "Областная филармония им. Г. Жубановой («Өнер орталығы»)",
+      "Ғ. Жұбанова атындағы облыстық филармония («Өнер орталығы»)",
+    ],
     kind: "mentor_talk",
     what: [
       "Проводит фестивали юных вокалистов и молодых талантов. Спросить в Instagram о профессиях музыканта и организатора концертов.",
@@ -298,7 +355,10 @@ export const opportunities: Opportunity[] = [
     id: "music-college",
     sphere: "culture_arts",
     also: ["education"],
-    name: ["Актюбинский музыкальный колледж им. А. Жубанова", "А. Жұбанов атындағы Ақтөбе музыкалық колледжі"],
+    name: [
+      "Актюбинский музыкальный колледж им. А. Жубанова",
+      "А. Жұбанов атындағы Ақтөбе музыкалық колледжі",
+    ],
     kind: "mentor_talk",
     what: [
       "Позвонить и спросить про музыкальные специальности и прослушивания для поступления.",
@@ -317,7 +377,10 @@ export const opportunities: Opportunity[] = [
     id: "baishev-library",
     sphere: "culture_arts",
     also: ["media", "education"],
-    name: ["Областная научная библиотека им. С. Баишева", "С. Бәйішев атындағы облыстық ғылыми кітапхана"],
+    name: [
+      "Областная научная библиотека им. С. Баишева",
+      "С. Бәйішев атындағы облыстық ғылыми кітапхана",
+    ],
     kind: "mentor_talk",
     what: [
       "Прийти или позвонить: как работает библиограф и какие мероприятия бывают для школьников. Открыто каждый день.",
@@ -385,7 +448,10 @@ export const opportunities: Opportunity[] = [
     id: "transport-department",
     sphere: "logistics_transport",
     also: ["construction_city"],
-    name: ["Управление пассажирского транспорта и автодорог Актюбинской области", "Ақтөбе облысының жолаушылар көлігі және автомобиль жолдары басқармасы"],
+    name: [
+      "Управление пассажирского транспорта и автодорог Актюбинской области",
+      "Ақтөбе облысының жолаушылар көлігі және автомобиль жолдары басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить о профессиях в дорожном хозяйстве и пассажирском транспорте.",
@@ -396,14 +462,18 @@ export const opportunities: Opportunity[] = [
     phone: "+7 (7132) 54-45-97",
     instagram: "aqtobe_jol_basqarmasy",
     website: "https://www.gov.kz/memleket/entities/aktobe-transport?lang=ru",
-    source: "https://www.gov.kz/memleket/entities/aktobe-transport/contacts?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-transport/contacts?lang=ru",
     checked: D,
   },
   {
     id: "emergency-department",
     sphere: "public_service_law",
     also: ["volunteering_social", "medicine"],
-    name: ["Департамент по чрезвычайным ситуациям Актюбинской области", "Ақтөбе облысының төтенше жағдайлар департаменті"],
+    name: [
+      "Департамент по чрезвычайным ситуациям Актюбинской области",
+      "Ақтөбе облысының төтенше жағдайлар департаменті",
+    ],
     kind: "mentor_talk",
     what: [
       "Через пресс-службу спросить о профессиях спасателя и пожарного и о встречах со школьниками.",
@@ -421,7 +491,10 @@ export const opportunities: Opportunity[] = [
     id: "gask",
     sphere: "construction_city",
     also: ["public_service_law"],
-    name: ["Управление архитектурно-строительного контроля Актюбинской области", "Ақтөбе облысының сәулет-құрылыс бақылауы басқармасы"],
+    name: [
+      "Управление архитектурно-строительного контроля Актюбинской области",
+      "Ақтөбе облысының сәулет-құрылыс бақылауы басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить, как работает инспектор строительного контроля и каким специальностям учиться.",
@@ -439,7 +512,10 @@ export const opportunities: Opportunity[] = [
     id: "agriculture-department",
     sphere: "agro_food",
     also: ["science_ecology"],
-    name: ["Управление сельского хозяйства Актюбинской области", "Ақтөбе облысының ауыл шаруашылығы басқармасы"],
+    name: [
+      "Управление сельского хозяйства Актюбинской области",
+      "Ақтөбе облысының ауыл шаруашылығы басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить о профессиях в животноводстве и переработке сельхозпродукции в регионе.",
@@ -457,7 +533,10 @@ export const opportunities: Opportunity[] = [
     id: "sport-tourism-department",
     sphere: "tourism_service",
     also: ["sports"],
-    name: ["Управление физкультуры, спорта и туризма Актюбинской области", "Ақтөбе облысының дене шынықтыру, спорт және туризм басқармасы"],
+    name: [
+      "Управление физкультуры, спорта и туризма Актюбинской области",
+      "Ақтөбе облысының дене шынықтыру, спорт және туризм басқармасы",
+    ],
     kind: "mentor_talk",
     what: [
       "Письменно спросить о профессиях в туризме и спорте региона: в управлении есть отдел развития туризма.",
@@ -469,14 +548,18 @@ export const opportunities: Opportunity[] = [
     email: "sport@aktobe.gov.kz",
     instagram: "aqtobe_obl_sport",
     website: "https://www.gov.kz/memleket/entities/aktobe-sport?lang=ru",
-    source: "https://www.gov.kz/memleket/entities/aktobe-sport/contacts?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-sport/contacts?lang=ru",
     checked: D,
   },
   {
     id: "chess-school",
     sphere: "sports",
     also: ["education"],
-    name: ["Спортшкола по интеллектуальным видам спорта", "Интеллектуалдық спорт түрлері бойынша спорт мектебі"],
+    name: [
+      "Спортшкола по интеллектуальным видам спорта",
+      "Интеллектуалдық спорт түрлері бойынша спорт мектебі",
+    ],
     kind: "club",
     what: [
       "Государственная спортшкола (шахматы, тогызкумалак и другие). Узнать о наборе и о работе тренера.",
@@ -493,7 +576,10 @@ export const opportunities: Opportunity[] = [
   {
     id: "swim-school",
     sphere: "sports",
-    name: ["Спортшкола олимпийского резерва по плаванию", "Жүзуден олимпиада резервінің спорт мектебі"],
+    name: [
+      "Спортшкола олимпийского резерва по плаванию",
+      "Жүзуден олимпиада резервінің спорт мектебі",
+    ],
     kind: "club",
     what: [
       "Государственная спортшкола по плаванию. Спросить о наборе и о профессии тренера.",
@@ -510,7 +596,10 @@ export const opportunities: Opportunity[] = [
   {
     id: "football-school",
     sphere: "sports",
-    name: ["Спортшкола олимпийского резерва по футболу", "Футболдан олимпиада резервінің спорт мектебі"],
+    name: [
+      "Спортшкола олимпийского резерва по футболу",
+      "Футболдан олимпиада резервінің спорт мектебі",
+    ],
     kind: "club",
     what: [
       "Государственная футбольная спортшкола. Узнать о наборе и о работе детского тренера.",
@@ -523,15 +612,336 @@ export const opportunities: Opportunity[] = [
     source: sport,
     checked: D,
   },
+  // Added 14.12.2026 after a teacher asked for more organizations (interview log, №4).
+  {
+    id: "aktobe-polytechnic-college",
+    sphere: "engineering",
+    also: ["it"],
+    name: [
+      "Актюбинский высший политехнический колледж",
+      "Ақтөбе жоғары политехникалық колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить преподавателей, чему учат на технических и IT-специальностях колледжа и как туда поступают после 9 класса.",
+      "Колледждің техникалық және IT мамандықтарында не оқытатынын, 9-сыныптан кейін қалай түсуге болатынын оқытушылардан сұрау.",
+    ],
+    free: null,
+    address: "ул. Рыскулова, 267",
+    phone: "+7 (7132) 56-20-51",
+    email: "info@apk-edu.kz",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-construction-tech-college",
+    sphere: "construction_city",
+    name: [
+      "Актюбинский строительно-технический колледж",
+      "Ақтөбе құрылыс-техникалық колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, какие строительные профессии можно получить в колледже и с чего начинается работа строителя.",
+      "Колледжде қандай құрылыс мамандықтарын алуға болатынын және құрылысшы жұмысы неден басталатынын сұрау.",
+    ],
+    free: null,
+    address: "ул. Ватутина, 1",
+    phone: "+7 (7132) 50-05-82",
+    email: "aktobepl_1@mail.ru",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-service-college",
+    sphere: "tourism_service",
+    name: ["Актюбинский сервисный колледж", "Ақтөбе сервистік колледжі"],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, каким профессиям сферы обслуживания учат в колледже и какие у них условия поступления.",
+      "Колледжде қызмет көрсету саласының қандай мамандықтары оқытылатынын және түсу шарттарын сұрау.",
+    ],
+    free: null,
+    address: "ул. Гришина, 3",
+    phone: "+7 (7132) 53-32-10",
+    email: "pl3_aktobe@mail.ru",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-transport-communications-college",
+    sphere: "logistics_transport",
+    also: ["it"],
+    name: [
+      "Актюбинский колледж транспорта, связи и новых технологий",
+      "Ақтөбе көлік, байланыс және жаңа технологиялар колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, чем занимаются специалисты транспорта и связи и каким специальностям учат в колледже.",
+      "Көлік пен байланыс мамандары немен айналысатынын және колледжде қандай мамандықтар оқытылатынын сұрау.",
+    ],
+    free: null,
+    address: "ул. 8 Марта, 1",
+    phone: "+7 (7132) 97-53-53",
+    email: "actcnt@mail.kz",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-industrial-tech-college",
+    sphere: "engineering",
+    also: ["business_finance"],
+    name: [
+      "Актюбинский колледж промышленных технологий и управления",
+      "Ақтөбе өнеркәсіптік технологиялар және басқару колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, какие промышленные и управленческие специальности есть в колледже и где потом работают выпускники.",
+      "Колледжде қандай өнеркәсіптік және басқару мамандықтары бар екенін, түлектер кейін қайда жұмыс істейтінін сұрау.",
+    ],
+    free: null,
+    address: "ул. Герцена, 19Б",
+    phone: "+7 (7132) 97-54-74",
+    email: "akpt@mail.kz",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-autoroad-college",
+    sphere: "logistics_transport",
+    also: ["construction_city"],
+    name: ["Актюбинский автодорожный колледж", "Ақтөбе автожол колледжі"],
+    kind: "mentor_talk",
+    what: [
+      "Написать в колледж и спросить, каким дорожным и автомобильным специальностям там учат.",
+      "Колледжге жазып, онда қандай жол және автокөлік мамандықтары оқытылатынын сұрау.",
+    ],
+    free: null,
+    address: "ул. Гришина, 7",
+    email: "aazhk@mail.ru",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-construction-assembly-college",
+    sphere: "construction_city",
+    name: [
+      "Актюбинский строительно-монтажный колледж",
+      "Ақтөбе құрылыс-монтаж колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, чем занимаются монтажники и строители и каким специальностям учит частный колледж.",
+      "Монтаждаушылар мен құрылысшылар немен айналысатынын және жеке колледж қандай мамандықтарға оқытатынын сұрау.",
+    ],
+    free: null,
+    address: "ул. Аз Наурыз, 5",
+    phone: "+7 (7132) 23-67-84",
+    email: "asmk2010@mail.ru",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-medical-college-mametova",
+    sphere: "medicine",
+    name: [
+      "Актюбинский медицинский колледж имени М. Маметовой",
+      "М. Мәметова атындағы Ақтөбе медициналық колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Написать в колледж и спросить, как стать медсестрой или фельдшером и что нужно для поступления.",
+      "Колледжге жазып, медбике немесе фельдшер болу үшін не керек екенін және түсу талаптарын сұрау.",
+    ],
+    free: null,
+    address: "ул. Шернияза, 18",
+    email: "medkolledg70@mail.kz",
+    website: "https://www.gov.kz/article/707?lang=ru",
+    source: "https://www.gov.kz/article/707?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "bersiev-agro-college",
+    sphere: "agro_food",
+    name: [
+      "Актюбинский высший аграрно-технический колледж имени Шыганака Берсиева",
+      "Шығанақ Берсиев атындағы Ақтөбе жоғары аграрлық-техникалық колледжі",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить приёмную комиссию о специальностях вроде агрономии, ветеринарии и технологии пищевого производства.",
+      "Қабылдау комиссиясынан агрономия, ветеринария, тамақ өндірісі технологиясы сияқты мамандықтар туралы сұрау.",
+    ],
+    free: null,
+    address: "жилой массив К. Нокина, ул. Кокшетау, 2",
+    phone: "+7 (7132) 99-43-05",
+    email: "bersiev_college@mail.kz",
+    instagram: "bersiev_college",
+    website:
+      "https://www.gov.kz/memleket/entities/aktobe-bilim/press/news/details/1250984?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-bilim/press/news/details/1250984?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "ekeb-college",
+    sphere: "business_finance",
+    also: ["it", "public_service_law"],
+    name: [
+      "Европейский высший колледж цифровых технологий и предпринимательства (EKEB)",
+      "Еуропалық цифрлық технологиялар және кәсіпкерлік жоғары колледжі (EKEB)",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, чем занимаются бухгалтер, юрист или разработчик программ и как поступить после 9 или 11 класса.",
+      "Бухгалтер, заңгер немесе бағдарламашы немен айналысатынын және 9 не 11-сыныптан кейін қалай түсуге болатынын сұрау.",
+    ],
+    free: null,
+    address: "ул. Маресьева, 105",
+    phone: "+7 (700) 354-37-72",
+    email: "info@ekeb.edu.kz",
+    instagram: "official.ekeb",
+    website: "https://ekeb.edu.kz",
+    source: "https://ekeb.edu.kz",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-construction-architecture-dept",
+    sphere: "construction_city",
+    name: [
+      "Управление строительства, архитектуры и градостроительства Актюбинской области",
+      "Ақтөбе облысының құрылыс, сәулет және қала құрылысы басқармасы",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, как работают архитекторы и градостроители и как планируют новые районы города.",
+      "Сәулетшілер мен қала құрылысшылары қалай жұмыс істейтінін және қаланың жаңа аудандары қалай жоспарланатынын сұрау.",
+    ],
+    free: null,
+    address: "пр. Абилкайыр хана, 40",
+    phone: "+7 (7132) 74-75-29",
+    email: "kurylys@aktobe.gov.kz",
+    instagram: "qurylys_basqarmasy_",
+    website: "https://www.gov.kz/memleket/entities/aktobe-saulet?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-saulet/contacts?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-entrepreneurship-industry-dept",
+    sphere: "business_finance",
+    also: ["engineering"],
+    name: [
+      "Управление предпринимательства и индустриально-инновационного развития Актюбинской области",
+      "Ақтөбе облысының кәсіпкерлік және индустриалдық-инновациялық даму басқармасы",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, как область поддерживает малый бизнес и промышленные предприятия и с чего начать своё дело.",
+      "Облыс шағын бизнес пен өнеркәсіп кәсіпорындарын қалай қолдайтынын және өз ісіңді неден бастауға болатынын сұрау.",
+    ],
+    free: null,
+    address: "пр. Абилкайыр хана, 40",
+    phone: "+7 (7132) 74-75-17",
+    email: "dpp2005@mail.ru",
+    instagram: "upiir_aqtobe",
+    website:
+      "https://www.gov.kz/memleket/entities/aktobe-industiya-innovatsiya?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-industiya-innovatsiya/contacts?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-education-dept",
+    sphere: "education",
+    name: [
+      "Управление образования Актюбинской области",
+      "Ақтөбе облысының білім басқармасы",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, какие колледжи и программы профориентации для школьников есть в области.",
+      "Облыста мектеп оқушыларына арналған қандай колледждер мен кәсіби бағдар беру бағдарламалары бар екенін сұрау.",
+    ],
+    free: null,
+    address: "пр. Абилкайыр хана, 40",
+    phone: "+7 (7132) 74-75-23",
+    instagram: "aqtobe_bilim_basqarmasy",
+    website: "https://www.gov.kz/memleket/entities/aktobe-bilim?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-bilim/contacts?lang=ru",
+    checked: "2026-12-14",
+  },
+  {
+    id: "aktobe-culture-archives-dept",
+    sphere: "culture_arts",
+    also: ["public_service_law"],
+    name: [
+      "Управление культуры, архивов и документации Актюбинской области",
+      "Ақтөбе облысының мәдениет, архивтер және құжаттама басқармасы",
+    ],
+    kind: "mentor_talk",
+    what: [
+      "Спросить, чем занимаются архивисты и работники культуры и как устроены учреждения культуры области.",
+      "Архившілер мен мәдениет қызметкерлері немен айналысатынын және облыстың мәдениет мекемелері қалай жұмыс істейтінін сұрау.",
+    ],
+    free: null,
+    address: "пр. Абилкайыр хана, 40",
+    phone: "+7 (7132) 74-76-29",
+    instagram: "aqtobe.madeniet",
+    website: "https://www.gov.kz/memleket/entities/aktobe-arhiv?lang=ru",
+    source:
+      "https://www.gov.kz/memleket/entities/aktobe-arhiv/contacts?lang=ru",
+    checked: "2026-12-14",
+  },
 ];
 
 export const oppById = (id: string) => opportunities.find((o) => o.id === id);
 
 /** Where to study in Aktobe, by sphere. */
 export const education = [
-  { name: ["ЗКМУ им. М. Оспанова", "М. Оспанов атындағы БҚМУ"], spheres: ["medicine", "science_ecology"], url: "https://zkmu.edu.kz/" },
-  { name: ["Университет им. К. Жубанова", "Қ. Жұбанов атындағы университет"], spheres: ["education", "science_ecology", "engineering", "public_service_law", "business_finance", "media"], url: "https://zhubanov.edu.kz/ru/" },
-  { name: ["Высший политехнический колледж", "Жоғары политехникалық колледж"], spheres: ["it", "engineering", "construction_city"], url: "https://ahpc.edu.kz/" },
-  { name: ["Высший гуманитарный колледж", "Жоғары гуманитарлық колледж"], spheres: ["education", "sports", "volunteering_social"], url: "https://aktobeagk.edu.kz/" },
-  { name: ["Музыкальный колледж им. А. Жубанова", "А. Жұбанов атындағы музыкалық колледж"], spheres: ["culture_arts"], url: "https://aktmuzkol.edu.kz/" },
+  {
+    name: ["ЗКМУ им. М. Оспанова", "М. Оспанов атындағы БҚМУ"],
+    spheres: ["medicine", "science_ecology"],
+    url: "https://zkmu.edu.kz/",
+  },
+  {
+    name: ["Университет им. К. Жубанова", "Қ. Жұбанов атындағы университет"],
+    spheres: [
+      "education",
+      "science_ecology",
+      "engineering",
+      "public_service_law",
+      "business_finance",
+      "media",
+    ],
+    url: "https://zhubanov.edu.kz/ru/",
+  },
+  {
+    name: ["Высший политехнический колледж", "Жоғары политехникалық колледж"],
+    spheres: ["it", "engineering", "construction_city"],
+    url: "https://ahpc.edu.kz/",
+  },
+  {
+    name: ["Высший гуманитарный колледж", "Жоғары гуманитарлық колледж"],
+    spheres: ["education", "sports", "volunteering_social"],
+    url: "https://aktobeagk.edu.kz/",
+  },
+  {
+    name: [
+      "Музыкальный колледж им. А. Жубанова",
+      "А. Жұбанов атындағы музыкалық колледж",
+    ],
+    spheres: ["culture_arts"],
+    url: "https://aktmuzkol.edu.kz/",
+  },
 ] as const;
