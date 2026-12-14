@@ -44,6 +44,9 @@ await step("quiz → ranked list with reasons", async () => {
   await first.getByText("Лучше всего подходит").waitFor();
   await first.getByText(/Твой главный интерес: Медицина/).waitFor();
   await p.screenshot({ path: OUT + "/e2e-explore.png", fullPage: true });
+  await p.goto(BASE + "/start/");
+  assert.equal(await p.getByRole("checkbox", { name: /^(\d )?Медицина и здоровье$/ }).isChecked(), true, "quiz restores saved answers after reload");
+  await p.goto(BASE + "/explore/");
 });
 
 await step("organization card → message → marked as sent → plan", async () => {

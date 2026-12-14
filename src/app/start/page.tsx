@@ -1,18 +1,28 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { spheres } from "../../data/spheres.ts";
+import { sphereById, spheres } from "../../data/spheres.ts";
 import { findSpheres, type Answers, type Barrier } from "../../logic/match.ts";
 import { SphereIcon, update, useApp, useT } from "../../ui/app";
 
-export default function Start() {
+export default function Page() {
+  // Rendered only in the browser (search params), so saved answers are read before the form state is created.
+  return (
+    <Suspense>
+      <Start />
+    </Suspense>
+  );
+}
+
+function Start() {
   const { t, i } = useT();
   const saved = useApp().answers;
   const router = useRouter();
+  const pre = useSearchParams().get("s");
   const [step, setStep] = useState(0);
   const [a, setA] = useState<Answers>(
-    saved ?? { interests: [], grade: 1, time: 1, barrier: "start", friends: false },
+    saved ?? { interests: pre && sphereById(pre) ? [pre] : [], grade: 1, time: 1, barrier: "start", friends: false },
   );
   const [query, setQuery] = useState("");
   const found = findSpheres(query);
