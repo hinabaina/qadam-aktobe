@@ -12,3 +12,27 @@ next-env.d.ts
 
 .work/
 out/
+
+# from the hackathon.kz starter
+# секреты и локальные настройки
+.env
+.env.*
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Node
+dist/
+build/
+npm-debug.log*
+# Мобильная разработка
+.dart_tool/
+.gradle/
+Pods/
+# IDE и система
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
