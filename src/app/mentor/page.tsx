@@ -39,7 +39,12 @@ export default function Mentor() {
     );
 
   const sphere = sphereById(work.s);
-  const prompts = (sphere?.brief ?? customBrief).prompts;
+  const simLabels: [string, string][] = [
+    ["Первое решение", "Бірінші шешім"],
+    ["Действие после изменения условий", "Шарт өзгергеннен кейінгі әрекет"],
+    ["Итог", "Қорытынды"],
+  ];
+  const prompts = work.r ? simLabels : (sphere?.brief ?? customBrief).prompts;
   const risky = personalData(c + " " + w);
   const reply = () => {
     const r: Reply = { v: 1, id: work.id, k: k!, m, c: c.trim() || undefined, w: w.trim() || undefined };

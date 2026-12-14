@@ -193,3 +193,17 @@ test("the same reply opened twice does not duplicate the plan item", () => {
   assert.equal(twice.items.length, 1);
   assert.equal(twice.items[0].status, "agreed");
 });
+
+test("typed professions find the right field, including Kazakh and the input hint examples", () => {
+  const ids = (q) => findSpheres(q).map((s) => s.id);
+  assert.deepEqual(ids("актёр"), ["culture_arts"]);
+  assert.deepEqual(ids("логист"), ["logistics_transport"]);
+  for (const [q, id] of [["пилот", "logistics_transport"], ["ұшқыш", "logistics_transport"], ["программист", "it"], ["медсестра", "medicine"], ["водитель", "logistics_transport"], ["повар", "agro_food"], ["заңгер", "public_service_law"], ["ветеринаром", "agro_food"]])
+    assert.ok(ids(q).includes(id), q + " -> " + ids(q));
+});
+
+test("simulator work keeps its marker through the link", () => {
+  const w = { v: 1, s: "it", t: "T", a: ["a", "b", "c"], q: "q", l: "ru", id: "x1", r: 1 };
+  assert.equal(decodeWork(encode(w)).r, 1);
+  assert.equal(decodeWork(encode({ ...w, r: undefined })).r, undefined);
+});

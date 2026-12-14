@@ -95,10 +95,11 @@ function List() {
 }
 
 function SimView({ role }: { role: Role }) {
-  const { t } = useT();
+  const { t, i } = useT();
   return (
     <div className="stack" style={{ maxWidth: 760 }}>
       <Back href="/try">{t("Все пробы", "Барлық сынамалар")}</Back>
+      <h1 style={{ fontSize: "clamp(1.4rem, 4.5vw, 2rem)" }}>{sims.find((x) => x.role === role)!.name[i]}</h1>
       <p className="small muted">
         {t("Все числа учебные: это не данные компаний и не вакансия.", "Барлық сандар оқу мақсатында: бұл компания деректері емес және бос жұмыс орны емес.")}
       </p>

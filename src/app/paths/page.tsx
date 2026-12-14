@@ -47,7 +47,7 @@ export default function Paths() {
       <section className="card stack">
         <h2><SphereIcon name={s.icon} size={22} /> {s.name[i]}</h2>
         <p className="small">{t("Отрасль в статистике:", "Статистикадағы сала:")} <b>{w.name[i]}</b></p>
-        <div className="scroll">
+        <div className="scroll" tabIndex={0} role="region" aria-label={t("Таблица зарплат", "Жалақы кестесі")}>
           <table className="table">
             <thead>
               <tr>

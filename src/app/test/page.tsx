@@ -85,7 +85,7 @@ export default function Observer() {
       </section>
 
       <section className="card stack">
-        <h3>1. {t("Участник", "Қатысушы")}</h3>
+        <h2 className="h3">1. {t("Участник", "Қатысушы")}</h2>
         <div className="grid two">
           <label className="field"><span>{t("Код (без имени)", "Код (атсыз)")}</span><input type="text" value={s.code} maxLength={10} onChange={(e) => set({ code: e.target.value })} placeholder="У1" /></label>
           <label className="field"><span>{t("Роль и возраст", "Рөлі мен жасы")}</span><input type="text" value={s.role} maxLength={60} onChange={(e) => set({ role: e.target.value })} placeholder={t("школьник, 15 лет, 9 класс", "оқушы, 15 жас, 9 сынып")} /></label>
@@ -101,7 +101,7 @@ export default function Observer() {
       </section>
 
       <section className="card stack">
-        <h3>2. {t("Задания (без подсказок)", "Тапсырмалар (көмексіз)")}</h3>
+        <h2 className="h3">2. {t("Задания (без подсказок)", "Тапсырмалар (көмексіз)")}</h2>
         {tasks.map((task, n) => (
           <div key={n} className="card tint stack">
             <p style={{ color: "var(--ink)", fontWeight: 700 }}>{n + 1}. {task}</p>
@@ -138,7 +138,7 @@ export default function Observer() {
       </section>
 
       <section className="card stack">
-        <h3>3. SUS: {t("участник отвечает от 1 (не согласен) до 5 (согласен)", "қатысушы 1-ден (келіспеймін) 5-ке (келісемін) дейін жауап береді")}</h3>
+        <h2 className="h3">3. SUS: {t("участник отвечает от 1 (не согласен) до 5 (согласен)", "қатысушы 1-ден (келіспеймін) 5-ке (келісемін) дейін жауап береді")}</h2>
         {susItems.map((q, n) => (
           <fieldset key={n} className="stack">
             <legend className="small">{n + 1}. {q[i]}</legend>
@@ -162,7 +162,9 @@ export default function Observer() {
           onClick={() => {
             const next = [...saved, s];
             setSaved(next);
-            localStorage.setItem(KEY, JSON.stringify(next));
+            try {
+              localStorage.setItem(KEY, JSON.stringify(next));
+            } catch {}
             setS(blank());
           }}
         >
@@ -179,7 +181,7 @@ export default function Observer() {
             {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}{t("Копировать", "Көшіру")}
           </button>
           <button className="btn sm ghost" onClick={() => download("qadam-tests.md", rows(all), "text/markdown")}>{t("Скачать .md", ".md жүктеу")}</button>
-          <button className="btn sm ghost" onClick={() => { if (confirm(t("Удалить всех участников из этого браузера?", "Барлық қатысушыны осы браузерден өшіру керек пе?"))) { setSaved([]); localStorage.removeItem(KEY); } }}>
+          <button className="btn sm ghost" onClick={() => { if (confirm(t("Удалить всех участников из этого браузера?", "Барлық қатысушыны осы браузерден өшіру керек пе?"))) { setSaved([]); try { localStorage.removeItem(KEY); } catch {} } }}>
             {t("Очистить", "Тазалау")}
           </button>
         </div>

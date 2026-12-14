@@ -19,6 +19,8 @@ export type Work = {
   l: "ru" | "kk";
   /** Random id that links the reply to the right plan item. */
   id: string;
+  /** Set when the work comes from a simulator: answers are decisions, not trial prompts. */
+  r?: 1;
 };
 
 export type Reply = {
@@ -68,6 +70,7 @@ export function decodeWork(text: string): Work | null {
     q: clip(d.q),
     l: d.l === "kk" ? "kk" : "ru",
     id: clip(d.id, 24),
+    ...(d.r === 1 ? { r: 1 as const } : {}),
   };
 }
 

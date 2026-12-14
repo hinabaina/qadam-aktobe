@@ -58,11 +58,11 @@ export function ShareWork({ work, sphere }: { work: Omit<Work, "id" | "v" | "l">
           <p className="small muted" style={{ wordBreak: "break-all" }}>{link}</p>
           <p className="small">
             {t("Ссылка добавлена в", "Сілтеме мына жерге қосылды:")} <Link href="/plan">{t("мой план", "жоспарым")}</Link>.{" "}
-            {t("Когда наставник пришлёт ответную ссылку, открой её на этом телефоне.", "Тәлімгер жауап сілтемесін жібергенде, оны осы телефонда аш.")}
+            {t("Когда наставник пришлёт ответную ссылку, открой её в этом же браузере (Chrome или Safari), а не внутри мессенджера: план хранится здесь.", "Тәлімгер жауап сілтемесін жібергенде, оны мессенджердің ішінде емес, осы браузерде (Chrome не Safari) аш: жоспар осында сақталады.")}
           </p>
         </div>
       )}
-      <Link className="btn ghost" href={"/explore?s=" + sphere}>
+      <Link className="btn ghost" href={sphere === "custom" ? "/explore" : "/explore?s=" + sphere}>
         {t("Или напиши в организацию Актобе", "Немесе Ақтөбедегі ұйымға жаз")}
       </Link>
     </div>

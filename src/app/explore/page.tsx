@@ -12,9 +12,14 @@ import { kinds, negative, reason, stepText } from "../../ui/labels.ts";
 export default function Page() {
   return (
     <Suspense>
-      <Explore />
+      <Keyed />
     </Suspense>
   );
+}
+
+/** Recreates the list when the link changes the field, e.g. from the header or the back button. */
+function Keyed() {
+  return <Explore key={useSearchParams().get("s") ?? ""} />;
 }
 
 function Explore() {
@@ -58,7 +63,7 @@ function Explore() {
         )}
         {answers && !sphere && (
           <div className="card dark stack">
-            <h3>{t("Твой план из трёх шагов", "Үш қадамдық жоспарың")}</h3>
+            <h2 className="h3">{t("Твой план из трёх шагов", "Үш қадамдық жоспарың")}</h2>
             <ol className="steps3">
               {steps(answers.barrier).map((c) => (
                 <li key={c}>

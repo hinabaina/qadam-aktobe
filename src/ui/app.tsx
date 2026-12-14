@@ -15,7 +15,13 @@ export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 let cache: { raw: string | null; state: State } | null = null;
 const listeners = new Set<() => void>();
 function read(): State {
-  const raw = localStorage.getItem(KEY);
+  let raw: string | null;
+  try {
+    raw = localStorage.getItem(KEY);
+  } catch {
+    // Storage blocked by browser settings: keep working in memory for this visit.
+    return cache?.state ?? server;
+  }
   if (!cache || cache.raw !== raw) cache = { raw, state: load(raw) };
   return cache.state;
 }
@@ -38,6 +44,7 @@ export function update(fn: (s: State) => State) {
     localStorage.setItem(KEY, raw);
     cache = { raw, state: next };
   } catch {
+    // Storage full or blocked: keep the new state in memory so the page still works.
     cache = { raw: cache?.raw ?? null, state: next };
   }
   listeners.forEach((l) => l());

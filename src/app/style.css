@@ -26,7 +26,7 @@ h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; }
 h1, h2, h3 { line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
 h1 { font-size: clamp(1.9rem, 6vw, 3.4rem); letter-spacing: -0.05em; }
 h2 { font-size: clamp(1.35rem, 3.4vw, 2rem); }
-h3 { font-size: 1.08rem; }
+h3, .h3 { font-size: 1.08rem; letter-spacing: -0.03em; }
 p { color: var(--muted); font-weight: 550; }
 a { color: inherit; }
 button, input, textarea, select { font: inherit; color: inherit; }
@@ -75,7 +75,7 @@ main { padding-top: 20px; padding-bottom: 40px; min-height: 60vh; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn.ghost { background: #fff; color: var(--ink); border-color: var(--rule); }
 .btn.accent { background: var(--accent); border-color: var(--accent); color: #1d0b03; }
-.btn.wa { background: #1f8f4e; border-color: #1f8f4e; }
+.btn.wa { background: #1a7a43; border-color: #1a7a43; }
 .btn.block { width: 100%; }
 .btn.sm { min-height: 38px; padding: 8px 12px; font-size: 0.9rem; border-radius: 10px; }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -145,7 +145,7 @@ textarea { min-height: 96px; resize: vertical; }
 
 /* Plan */
 .item { display: grid; gap: 10px; }
-.item header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.item header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
 .badge { font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--subtle); white-space: nowrap; }
 .badge.sent { background: #fff3d6; }
 .badge.answered, .badge.agreed { background: #e4f6e9; color: var(--ok); }

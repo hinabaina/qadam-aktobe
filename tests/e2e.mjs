@@ -61,6 +61,12 @@ await step("organization card → message → marked as sent → plan", async ()
   await p.getByText("Шаг сделан!").waitFor();
   await p.getByRole("link", { name: "Открыть план" }).click();
   await p.locator(".badge", { hasText: "Отправлено, ждём ответа" }).first().waitFor();
+  const before = await p.locator("article.item").count();
+  await p.goBack();
+  await p.getByRole("button", { name: /Копировать/ }).click();
+  await p.getByRole("button", { name: /Да, я отправил/ }).click();
+  await p.goto(BASE + "/plan/");
+  assert.equal(await p.locator("article.item").count(), before, "writing again must not duplicate the plan item");
 });
 
 let mentorLink = "";
@@ -130,6 +136,10 @@ await step("simulator: wrong answer explains, right answers finish, both steps",
   await options.nth(s.help.indexOf("")).click();
   await p.getByRole("button", { name: /Проверить решение/ }).click();
   await p.getByText("Что, если изменить условие?").waitFor();
+  await p.getByRole("button", { name: /Создать ссылку для наставника/ }).click();
+  const link = await p.locator("p", { hasText: "/mentor/#w=" }).innerText();
+  await p.goto(link);
+  await p.getByText("Действие после изменения условий").waitFor();
 });
 
 await step("Kazakh interface switch persists", async () => {
@@ -149,6 +159,39 @@ await step("delete all data", async () => {
   await p.getByText("Пока пусто").waitFor();
 });
 await student.ctx.close();
+
+await step("site works when the browser blocks storage", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 760 } });
+  await ctx.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } });
+  });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/start/");
+  await page.locator("label.choice", { hasText: "Спорт" }).first().click();
+  await page.getByRole("button", { name: /Дальше/ }).waitFor();
+  await page.goto(BASE + "/");
+  await page.getByRole("link", { name: /Подобрать за 1 минуту/ }).waitFor();
+  await ctx.close();
+});
+
+if (BASE.startsWith("https://"))
+  await step("offline after the first visit: every page opens", async () => {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 760 } });
+    const page = await ctx.newPage();
+    await page.goto(BASE + "/");
+    await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.ready;
+      for (let i = 0; i < 100 && !(await caches.keys()).length; i++) await new Promise((r) => setTimeout(r, 100));
+      return reg.active?.state;
+    });
+    await page.waitForTimeout(4000);
+    await ctx.setOffline(true);
+    await page.goto(BASE + "/paths/");
+    await page.getByRole("heading", { level: 1, name: /Остаться или уехать/ }).waitFor();
+    await page.goto(BASE + "/o/?id=zkmu");
+    await page.getByRole("heading", { name: /Напиши им/ }).waitFor();
+    await ctx.close();
+  });
 
 await step("no horizontal overflow at 320 px on every page", async () => {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 640 } });

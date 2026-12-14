@@ -151,6 +151,7 @@ export function Simulator({ role }: { role: Role }) {
             t: s.named + ": " + s.title,
             a: [s.options[first][0] + " · " + s.options[first][1], s.actions[right2], s.proof],
             q: s.questions[0],
+            r: 1,
           }}
         />
       )}

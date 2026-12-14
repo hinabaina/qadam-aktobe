@@ -108,7 +108,7 @@ export function score(o: Opportunity, a: Answers) {
     reasons.push({ code: "first_step" });
   } else if (a.barrier === "time" && o.kind === "mentor_talk") {
     points += 12;
-    reasons.push({ code: "short" });
+    if (!reasons.some((r) => r.code === "short")) reasons.push({ code: "short" });
   }
   if (a.friends && group.includes(o.kind)) points += 4;
   if (o.kind === "open_day") {
@@ -151,14 +151,37 @@ export function steps(barrier: Barrier): StepCode[] {
   }[barrier] as StepCode[];
 }
 
-/** Finds spheres for a profession typed by the student, e.g. "ветеринар". */
+/** Extra words a student may type, in Russian and Kazakh, per sphere. */
+const keywords: Record<string, string> = {
+  it: "программист разработчик айти it кодер код сайт игры геймдев робототехника робот нейросети ии кибербезопасность бағдарламашы әзірлеуші ойын",
+  engineering: "инженер нефтяник нефть газовик газ завод энергетик механик электрик сварщик металлург горняк шахтёр шахтер технолог мұнайшы мұнай электрші",
+  medicine: "врач доктор медсестра медбрат хирург стоматолог фармацевт провизор педиатр медик лаборант психиатр дәрігер мейіргер мейірбике тіс",
+  education: "учитель педагог преподаватель воспитатель вожатый репетитор логопед мұғалім тәрбиеші оқытушы",
+  science_ecology: "учёный ученый эколог биолог химик физик астроном геолог синоптик метеоролог ғалым зерттеуші",
+  creative_design: "дизайнер архитектор художник иллюстратор аниматор фотограф 3d ux ui сәулетші суретші",
+  media: "журналист блогер видеограф монтажёр монтажер оператор smm редактор копирайтер ведущий радио телевидение тілші жүргізуші",
+  culture_arts: "актёр актер режиссёр режиссер музыкант певец певица танцор хореограф музей библиотекарь театр кино әнші биші актриса",
+  business_finance: "бизнес предприниматель бухгалтер экономист финансист банкир брокер менеджер маркетолог продажи аудитор кәсіпкер есепші қаржыгер",
+  logistics_transport: "логист водитель пилот лётчик летчик машинист диспетчер стюардесса стюард курьер авиация поезд железная ұшқыш жүргізуші",
+  public_service_law: "юрист адвокат прокурор судья полицейский полиция следователь нотариус госслужащий спасатель пожарный военный дипломат заңгер құтқарушы",
+  sports: "тренер спортсмен футболист боксёр боксер борец фитнес инструктор шахматист жаттықтырушы спортшы",
+  agro_food: "ветеринар агроном фермер повар кондитер пекарь зоотехник пищевой малшы аспаз ветеринария",
+  volunteering_social: "волонтёр волонтер соцработник социальный ерікті нко помощь",
+  construction_city: "строитель прораб сметчик урбанист дорожник сантехник монтажник проектировщик құрылысшы",
+  tourism_service: "гид экскурсовод официант бариста администратор отель гостиница туризм турагент организатор ивент стилист парикмахер визажист повар даяшы",
+};
+
+const words = (text: string) => text.toLowerCase().split(/[^a-zа-яёәғқңөұүһі0-9]+/).filter((w) => w.length >= 2);
+
+/** Finds spheres for a profession typed by the student, e.g. "ветеринар" or "ұшқыш". Matches word starts. */
 export function findSpheres(query: string) {
-  const q = query.trim().toLowerCase();
+  const q = words(query)[0] ?? "";
   if (q.length < 3) return [];
-  const stem = q.slice(0, Math.max(3, q.length - 2));
+  // Allow simple word endings: "ветеринаром" still finds "ветеринар".
+  const stem = q.length >= 7 ? q.slice(0, q.length - 2) : q;
   return spheres.filter((s) =>
-    [...s.name, ...s.about, ...s.careers.flat()].some((text) =>
-      text.toLowerCase().includes(stem),
+    words([...s.name, ...s.careers.flat(), keywords[s.id] ?? ""].join(" ")).some(
+      (w) => w.startsWith(stem) || (w.length >= 5 && q.startsWith(w)),
     ),
   );
 }

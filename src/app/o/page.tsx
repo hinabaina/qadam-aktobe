@@ -6,7 +6,7 @@ import { AtSign, CalendarPlus, Check, Copy, ExternalLink, Mail, MapPin, MessageC
 import { oppById } from "../../data/opportunities.ts";
 import { sphereById } from "../../data/spheres.ts";
 import { isMobile, mailLink, reminder, requestText, telLink, waLink, type Goal, type When } from "../../logic/message.ts";
-import { addItem } from "../../logic/plan.ts";
+import { addItem, setStatus } from "../../logic/plan.ts";
 import { newId } from "../../logic/share.ts";
 import { topicFor } from "../../logic/match.ts";
 import { Back, SphereIcon, download, update, useApp, useT } from "../../ui/app";
@@ -61,7 +61,9 @@ function Opp() {
   const already = app.items.some((x) => x.opp === o.id);
 
   const markSent = () => {
-    update((st) => addItem(st, { id: newId(), kind: "request", opp: o.id, sphere: s.id, goal: g }));
+    const prev = app.items.find((x) => x.opp === o.id);
+    // Writing again to the same place restarts the wait instead of adding a second item.
+    update((st) => (prev ? setStatus(st, prev.id, "sent") : addItem(st, { id: newId(), kind: "request", opp: o.id, sphere: s.id, goal: g })));
     setSaved(true);
   };
   const copy = async () => {
@@ -89,7 +91,7 @@ function Opp() {
       </div>
 
       <section className="card stack">
-        <h3>{t("Контакты", "Байланыс")}</h3>
+        <h2 className="h3">{t("Контакты", "Байланыс")}</h2>
         {o.address && <p className="contact"><MapPin size={18} aria-hidden />{t("Актобе", "Ақтөбе")}, {o.address}</p>}
         {o.phone && <a className="contact" href={telLink(o.phone)}><Phone size={18} aria-hidden />{o.phone}</a>}
         {o.email && <a className="contact" href={"mailto:" + o.email}><Mail size={18} aria-hidden />{o.email}</a>}
@@ -181,7 +183,7 @@ function Opp() {
           <p className="small muted">{t("Это городской номер: WhatsApp на нём обычно нет. Позвони и прочитай текст или отправь письмо.", "Бұл қалалық нөмір: онда әдетте WhatsApp болмайды. Қоңырау шалып, мәтінді оқы немесе хат жібер.")}</p>
         )}
 
-        {(opened || already) && !saved && (
+        {opened && !saved && (
           <div className="card tint stack">
             <p style={{ color: "var(--ink)" }}>{t("Отправил(а) или позвонил(а)? Отметь, и Qadam напомнит проверить ответ.", "Жібердің бе не қоңырау шалдың ба? Белгіле, Qadam жауапты тексеруді еске салады.")}</p>
             <button className="btn accent" onClick={markSent}>
