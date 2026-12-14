@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Check, CircleCheck, Clock, Gauge } from "lucide-react";
 import { customBrief, sphereById, spheres, type Brief } from "../../data/spheres.ts";
 import type { Role } from "../../logic/mission.ts";
@@ -118,6 +118,15 @@ function BriefView({ id }: { id: string }) {
   const [p, setP] = useState(saved?.p ?? "");
   const [finished, setFinished] = useState(app.done.includes(id) && !!saved);
   const ready = a.every((x) => x.trim().length >= 2) && (sphere || p.trim().length >= 2);
+  const left = [
+    ...(!sphere && p.trim().length < 2 ? [t("профессия", "мамандық")] : []),
+    ...a.flatMap((x, n) => (x.trim().length < 2 ? [t("ответ ", "жауап ") + (n + 1)] : [])),
+  ];
+  const done = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // After "Готово" the next step (link for a mentor) must be on screen, not below it.
+    if (finished) done.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [finished]);
   const risky = personalData(a.join(" ") + " " + p);
   const sim = sims.find((x) => x.sphere === id);
 
@@ -184,6 +193,11 @@ function BriefView({ id }: { id: string }) {
           </p>
         )}
         <p className="small muted">{t("Ответы сохраняются на этом телефоне, можно вернуться позже.", "Жауаптар осы телефонда сақталады, кейін қайта оралуға болады.")}</p>
+        {!finished && !ready && (
+          <p className="small" role="status" style={{ fontWeight: 700 }}>
+            {t("Чтобы нажать «Готово», напиши хотя бы пару слов: ", "«Дайын» басу үшін кемінде бірнеше сөз жаз: ")}{left.join(", ")}.
+          </p>
+        )}
         {!finished && (
           <button className="btn block" disabled={!ready || risky}>
             <Check size={18} aria-hidden />{t("Готово", "Дайын")}
@@ -191,10 +205,11 @@ function BriefView({ id }: { id: string }) {
         )}
       </form>
       {finished && (
-        <div className="stack">
+        <div className="stack" ref={done} style={{ scrollMarginTop: 70 }}>
           <div className="card ok stack" role="status">
-            <h3><CircleCheck size={20} aria-hidden /> {t("Проба сделана!", "Сынама жасалды!")}</h3>
+            <h3><CircleCheck size={20} aria-hidden /> {t("Проба сделана! Остался один шаг", "Сынама жасалды! Бір қадам қалды")}</h3>
             <p>{t("Вопрос, который стоит задать специалисту:", "Маманға қоюға тұрарлық сұрақ:")} <b>{brief.question[i]}</b></p>
+            <p style={{ color: "var(--ink)", fontWeight: 700 }}>{t("↓ Нажми «Создать ссылку для наставника» и отправь её знакомому взрослому.", "↓ «Тәлімгерге сілтеме жасау» батырмасын басып, таныс ересекке жібер.")}</p>
           </div>
           <ShareWork
             sphere={sphere?.id ?? "custom"}

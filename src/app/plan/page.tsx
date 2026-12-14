@@ -47,6 +47,7 @@ export default function Plan() {
       <section className="stack">
         <p className="kicker">{t("Мой план", "Жоспарым")}</p>
         <h1 style={{ fontSize: "clamp(1.7rem, 5vw, 2.6rem)" }}>{t("Мои шаги в Актобе", "Ақтөбедегі қадамдарым")}</h1>
+        <Profile />
         {got && <p className="card ok" role="status">{t("Совет наставника получен и добавлен в план.", "Тәлімгер кеңесі алынып, жоспарға қосылды.")}</p>}
         {bad && <p className="card warn" role="alert">{t("Ответная ссылка повреждена. Попроси наставника отправить её ещё раз.", "Жауап сілтемесі бүлінген. Тәлімгерден қайта жіберуін сұра.")}</p>}
         <div className="kpis">
@@ -117,6 +118,42 @@ const months = [
 function dayMonth(ms: number, i: number) {
   const d = new Date(ms + 5 * 3600000);
   return i ? `${months[1][d.getUTCMonth()]} ${d.getUTCDate()}` : `${d.getUTCDate()} ${months[0][d.getUTCMonth()]}`;
+}
+
+/** The saved answers, shown as a profile. No name or account: everything stays on this phone. */
+function Profile() {
+  const { t, i } = useT();
+  const { answers } = useApp();
+  if (!answers)
+    return (
+      <div className="card tint row" style={{ flexWrap: "wrap", justifyContent: "space-between" }}>
+        <p style={{ color: "var(--ink)" }}>{t("Профиль ещё не заполнен: ответь на 4 вопроса, и Qadam запомнит твои интересы.", "Профиль әлі толтырылмаған: 4 сұраққа жауап бер, Qadam қызығушылықтарыңды есте сақтайды.")}</p>
+        <Link className="btn sm accent" href="/start">{t("Заполнить", "Толтыру")}</Link>
+      </div>
+    );
+  const grade = [t("7–8 класс", "7–8 сынып"), t("9–10 класс", "9–10 сынып"), t("11 класс", "11 сынып")][answers.grade];
+  const time = [t("до часа в неделю", "аптасына бір сағатқа дейін"), t("2–4 часа в неделю", "аптасына 2–4 сағат"), t("только выходные", "тек демалыс күндері")][answers.time];
+  const barrier = {
+    start: t("не знаю, с чего начать", "неден бастарымды білмеймін"),
+    fear: t("боюсь, что не получится", "қолымнан келмей ме деп қорқамын"),
+    time: t("не хватает времени", "уақыт жетпейді"),
+    contacts: t("нет знакомых в сфере", "салада таныстарым жоқ"),
+  }[answers.barrier];
+  return (
+    <div className="card stack">
+      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
+        <h2 className="h3">{t("Мой профиль", "Менің профилім")}</h2>
+        <Link className="btn sm ghost" href="/start">{t("Изменить", "Өзгерту")}</Link>
+      </div>
+      <div className="chips">
+        {answers.interests.map((id, n) => (
+          <span key={id} className="chip okc">{n + 1}. {sphereById(id)?.name[i]}</span>
+        ))}
+      </div>
+      <p className="small">{grade} · {time} · {barrier}{answers.friends ? " · " + t("с другом", "досыммен") : ""}</p>
+      <p className="small muted">{t("Сохранено на этом телефоне без имени и регистрации: так безопаснее для школьников.", "Осы телефонда атсыз және тіркелусіз сақталды: оқушылар үшін осылай қауіпсіздеу.")}</p>
+    </div>
+  );
 }
 
 function ItemCard({ item }: { item: Item }) {
