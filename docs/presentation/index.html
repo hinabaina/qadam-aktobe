@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Qadam · Ақтөбе — презентация</title>
+<style>
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: block;
+  src: url("fonts/manrope-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C88, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: block;
+  src: url("fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: block;
+  src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root { --ink: #133532; --paper: #f6f7f2; --accent: #ff6530; --lime: #c1ef77; --muted: #4f6461; --line: #d9ded4; --card: #ffffff; }
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #888; }
+body { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 22px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1280px; height: 720px; padding: 36px 60px 56px; position: relative; overflow: hidden; background: var(--paper); page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+@media screen { .slide { margin: 0 auto 24px; } }
+.kicker { font-size: 20px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #b8401a; margin: 0 0 6px; }
+h1 { font-size: 40px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 20px; }
+h1 .dot { color: var(--accent); }
+h3 { font-size: 22px; margin: 0 0 8px; font-weight: 800; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 20px; }
+.foot { position: absolute; left: 60px; right: 60px; bottom: 18px; display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); font-weight: 600; }
+.row { display: flex; gap: 32px; flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.grow { flex: 1; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+.card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.card.lime { background: var(--lime); border-color: var(--lime); }
+.big { font-size: 50px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; white-space: nowrap; }
+.src { font-size: 17px; color: var(--muted); margin-top: 6px; }
+.card.dark .src { color: #b9cbc7; }
+ul.clean { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.clean li { padding-left: 26px; position: relative; }
+ul.clean li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.phone { border: 5px solid var(--ink); border-radius: 26px; overflow: hidden; background: #fff; flex: none; }
+.phone img { display: block; width: 100%; height: auto; }
+.tag { white-space: nowrap; flex: none; display: inline-block; font-size: 18px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #e6ebe3; }
+.tag.no { background: #ffe1d6; color: #9c2f0c; }
+.tag.yes { background: var(--lime); }
+.tag.wait { background: #fff1c2; color: #6b4c00; }
+.quote { font-size: 21px; font-weight: 600; border-left: 5px solid var(--accent); padding: 4px 0 4px 16px; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 800; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.num-badge { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--lime); align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex: none; }
+a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide">
+  <div class="row">
+    <div class="col grow" style="justify-content:center; gap:22px;">
+      <p class="kicker">YouthEra Hackathon 2026 · трек «Остаться значит выбрать»</p>
+      <h1 style="font-size:76px; margin:0;">Qadam · Ақтөбе<span class="dot">.</span></h1>
+      <p style="font-size:28px; line-height:1.35; font-weight:600; max-width:760px;">Школьник Актобе находит местную возможность по своему интересу и делает реальный шаг: пишет в организацию или показывает пробу наставнику.</p>
+      <p style="font-size:22px;"><b>Команда «A few good men»</b></p>
+      <div class="card" style="font-size:20px; line-height:1.5; max-width:780px;">
+        <div><b>Сайт:</b> <a href="https://hinabaina.github.io/qadam-aktobe/">hinabaina.github.io/qadam-aktobe</a></div>
+        <div><b>Код:</b> <a href="https://github.com/hinabaina/qadam-aktobe">github.com/hinabaina/qadam-aktobe</a> <span class="muted">(публичное зеркало)</span></div>
+        <div style="word-break:break-all;"><b>Репозиторий команды:</b> <a href="https://github.com/hackathon-kz/youthera-hackathon-2026-443-a-few-good-men">github.com/hackathon-kz/youthera-hackathon-2026-443-a-few-good-men</a></div>
+      </div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="phone" style="width:290px;"><img src="home.png" alt="Главная"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <p class="kicker">Проблема и пользователь</p>
+  <h1>Молодёжь уезжает, а школьник не видит, куда расти дома</h1>
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:18px;">
+    <div class="card">
+      <div class="big">−3 502</div>
+      <p class="small">человека: сальдо миграции Актюбинской области за январь–сентябрь 2026. Год назад: −2 716</p>
+      <p class="src">stat.gov.kz</p>
+    </div>
+    <div class="card">
+      <div class="big">6,6%</div>
+      <p class="small">молодёжи 15–34 лет не работает и не учится (NEET), Актюбинская область, 2025. По РК: 6,0%</p>
+      <p class="src">stat.gov.kz</p>
+    </div>
+    <div class="card">
+      <div class="big">57,4%</div>
+      <p class="small">одиннадцатиклассников не планируют возвращаться в родной регион. Главная причина: не видят, куда расти дома</p>
+      <p class="src">Из кейса: опрос JUZ40, 22.10.2026, по стране, нерепрезентативный</p>
+    </div>
+    <div class="card dark">
+      <div class="big" style="color:var(--lime);">1 из 3</div>
+      <p class="small">в наших интервью назвал конкретную организацию в Актобе. Двое назвали лишь тип компании</p>
+      <p class="src">Наши 3 интервью</p>
+    </div>
+  </div>
+  <div class="card lime" style="margin-top:22px; display:flex; gap:28px; align-items:center;">
+    <div style="flex:1;"><b>Пользователь:</b> школьник 7–11 класса с интересом к профессии, который не знает, к кому обратиться в своём городе.</div>
+    <div style="flex:none; width:330px; font-size:20px;"><b>Актобе:</b> 606 037 жителей на 1.10.2026 <span class="src" style="color:var(--ink);">(stat.gov.kz)</span></div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>2</span></div>
+</section>
+
+<!-- 3. CustDev -->
+<section class="slide">
+  <p class="kicker">CustDev: 3 интервью в Актобе</p>
+  <h1>Интервью опровергли две наши гипотезы, и мы перестроили продукт</h1>
+  <div class="row" style="gap:28px;">
+    <div class="col" style="width:380px; gap:14px;">
+      <p class="small muted">Интересы собеседников: IT и предпринимательство, брокер, логистика. Что мешает начать:</p>
+      <p class="quote">«не всегда понятно, с чего начать лучше и как приводить идею в работающий продукт»</p>
+      <p class="quote">«боязнь того, что у меня не получится»</p>
+      <p class="quote">«Отсутствие опыта, потом времени не хватает»</p>
+    </div>
+    <div class="col grow" style="gap:12px;">
+      <div class="card" style="padding:14px 20px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline;"><h3>«При интересе к профессии человек уже знает, кому написать»</h3><span class="tag no">опровергнута</span></div>
+        <p class="small">Знал только 1 из 3 → добавили каталог мест и готовое сообщение.</p>
+      </div>
+      <div class="card" style="padding:14px 20px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline;"><h3>«Главная преграда у всех одна»</h3><span class="tag no">опровергнута</span></div>
+        <p class="small">Преграды разные: время, страх, нет опыта, нет контактов → барьер меняет порядок шагов плана и сортировку мест.</p>
+      </div>
+      <div class="card" style="padding:14px 20px;">
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline;"><h3>«Короткая проба может стать поводом для разговора»</h3><span class="tag wait">пока не проверена</span></div>
+        <p class="small">→ ссылка для наставника.</p>
+      </div>
+      <div class="card dark" style="padding:14px 20px;">
+        <p class="small">Отзыв на первую версию: <b>«сайт слишком узкий: только 3 профессии»</b> → в версии 3: <b style="color:var(--lime);">16 направлений и своя профессия</b>.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>3</span></div>
+</section>
+
+<!-- 4. How it works -->
+<section class="slide">
+  <p class="kicker">Как это работает</p>
+  <h1>Четыре шага: от интереса до сообщения в организацию</h1>
+  <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:22px; flex:1; min-height:0;">
+    <div class="col" style="gap:12px; align-items:center;">
+      <div class="phone" style="width:166px;"><img src="start-picked.png" alt=""></div>
+      <p class="small"><b>1.</b> 4 вопроса без личных данных: интересы (до 3), класс, время, барьер</p>
+    </div>
+    <div class="col" style="gap:12px; align-items:center;">
+      <div class="phone" style="width:166px;"><img src="explore-list.png" alt=""></div>
+      <p class="small"><b>2.</b> Список мест Актобе с объяснением «почему подходит»</p>
+    </div>
+    <div class="col" style="gap:12px; align-items:center;">
+      <div class="phone" style="width:166px;"><img src="sim.png" alt=""></div>
+      <p class="small"><b>3.</b> Мини-проба на 15 минут или симулятор с расчётами</p>
+    </div>
+    <div class="col" style="gap:12px; align-items:center;">
+      <div class="phone" style="width:166px;"><img src="org-message2.png" alt=""></div>
+      <p class="small"><b>4.</b> Готовое сообщение: WhatsApp, почта или звонок</p>
+    </div>
+    <div class="col" style="gap:12px; align-items:center;">
+      <div class="phone" style="width:166px;"><img src="plan-reply2.png" alt=""></div>
+      <p class="small"><b>Затем:</b> отметка «отправил», напоминание через 3 дня, план со статусами</p>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>4</span></div>
+</section>
+
+<!-- 5. Mentor -->
+<section class="slide">
+  <p class="kicker">Проба → наставник → план</p>
+  <h1>Наставник отвечает по ссылке, и следующий шаг в плане меняется</h1>
+  <div class="row" style="align-items:flex-start;">
+    <div class="col grow" style="gap:18px;">
+      <div style="display:flex; gap:14px; align-items:flex-start;"><span class="num-badge">1</span><p>Школьник делает мини-пробу и отправляет ссылку знакомому взрослому из профессии.</p></div>
+      <div style="display:flex; gap:14px; align-items:flex-start;"><span class="num-badge">2</span><p>Наставник без регистрации видит только работу и выбирает один совет.</p></div>
+      <div style="display:flex; gap:14px; align-items:flex-start;"><span class="num-badge">3</span><p>Ответ приходит ссылкой, открывается на телефоне школьника, и в плане появляется новый следующий шаг.</p></div>
+      <div class="card" style="margin-top:6px;">
+        <p class="small">Гипотеза «короткая проба может стать поводом для разговора» <b>пока не проверена</b> на пользователях.</p>
+        <p class="small muted" style="margin-top:8px;">Ответ наставника с другого устройства входит в сквозной тест в браузере.</p>
+      </div>
+    </div>
+    <div class="col" style="flex-direction:row; gap:22px;">
+      <div class="col" style="gap:10px; align-items:center;">
+        <div class="phone" style="width:208px;"><img src="mentor-advice.png" alt=""></div>
+        <p class="small muted">Экран наставника</p>
+      </div>
+      <div class="col" style="gap:10px; align-items:center;">
+        <div class="phone" style="width:208px;"><img src="plan-reply2.png" alt=""></div>
+        <p class="small muted">План школьника</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>5</span></div>
+</section>
+
+<!-- 6. Own logic and checks -->
+<section class="slide">
+  <p class="kicker">Своя логика и проверка</p>
+  <h1>Подбор делает наша функция, и каждая причина видна ученику</h1>
+  <div class="row">
+    <div class="col grow" style="gap:16px;">
+      <div class="card">
+        <h3>Что учитывает ранжирование</h3>
+        <ul class="clean small">
+          <li>основной интерес: +60 / 45 / 35; соседние направления</li>
+          <li>время: кружки опускаются при «до часа в неделю»</li>
+          <li>барьер: страх → групповые форматы; нет знакомых → вопрос специалисту</li>
+          <li>класс и бесплатность</li>
+        </ul>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div class="card"><div class="big" style="font-size:38px;">3 × 3 × 2</div><p class="small">3 симулятора, по 3 набора условий, на 2 языках</p></div>
+        <div class="card"><div class="big" style="font-size:38px;">16</div><p class="small">мини-проб</p></div>
+      </div>
+      <div class="card dark">
+        <p class="small"><b style="color:var(--lime);">20 автотестов логики</b> и сквозной тест в браузере, <b style="color:var(--lime);">11 сценариев</b>: подбор, сообщение, проба, ответ наставника с другого устройства, казахский язык, удаление данных, ширина 320 px, медленная сеть.</p>
+      </div>
+    </div>
+    <div class="col" style="align-items:center;">
+      <div class="phone" style="width:240px;"><img src="explore-list.png" alt=""></div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>6</span></div>
+</section>
+
+<!-- 7. Data -->
+<section class="slide">
+  <p class="kicker">Данные</p>
+  <h1>Уехать — нормальный выбор. Мы показываем цифры, а не давим</h1>
+  <div class="row">
+    <div class="col grow" style="gap:16px;">
+      <div class="card">
+        <p><b>29 организаций Актобе:</b> университеты, колледжи, театры, спортшколы, Красный Полумесяц, управления акимата.</p>
+        <p class="small muted" style="margin-top:6px;">Контакты взяты с официальных страниц и проверены 13–14.12.2026. Организации не партнёры.</p>
+      </div>
+      <div class="card" style="padding:12px 20px;">
+        <table>
+          <tr><th></th><th class="num">Средняя зарплата</th><th class="num">Аренда 1-комн.</th></tr>
+          <tr><td><b>Актюбинская обл. / Актобе</b></td><td class="num">442 010 ₸</td><td class="num">135 000 ₸</td></tr>
+          <tr><td><b>Астана</b></td><td class="num">605 243 ₸</td><td class="num">230 000 ₸</td></tr>
+          <tr><td style="border-bottom:none;"><b>Алматы</b></td><td class="num" style="border-bottom:none;">578 275 ₸</td><td class="num" style="border-bottom:none;">220 000 ₸</td></tr>
+        </table>
+        <p class="src">Зарплаты: Бюро национальной статистики, III кв. 2026, всего 14 отраслей. Аренда: Krisha.kz через NUR.KZ, ноябрь 2026.</p>
+      </div>
+      <div class="card lime">
+        <p class="small">Пример, отрасль «Информация и связь»: Актюбинская обл. <b>425 447 ₸</b>, Алматы <b>962 433 ₸</b>.</p>
+      </div>
+    </div>
+    <div class="col" style="align-items:center;">
+      <div class="phone" style="width:240px;"><img src="paths.png" alt=""></div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>7</span></div>
+</section>
+
+<!-- 8. Privacy and accessibility -->
+<section class="slide">
+  <p class="kicker">Приватность и доступность</p>
+  <h1>Без регистрации: данные остаются в телефоне школьника</h1>
+  <div class="row">
+    <div class="col grow" style="gap:16px;">
+      <div class="card">
+        <h3>Приватность</h3>
+        <ul class="clean small">
+          <li>нет имени, телефона, школы, геолокации, аналитики</li>
+          <li>данные только в браузере телефона, кнопка «удалить всё»</li>
+          <li>работа для наставника передаётся в части ссылки после «#» и не попадает на сервер</li>
+          <li>текст сообщения проверяется на телефоны и почту</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Доступность</h3>
+        <ul class="clean small">
+          <li>статический сайт на GitHub Pages, первая загрузка 218 КБ</li>
+          <li>2,7 с при 0,8 Мбит/с и задержке 200 мс (эмуляция в Chrome)</li>
+          <li>работает офлайн после первого входа</li>
+          <li>интерфейс на русском и казахском</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col" style="align-items:center;">
+      <div class="phone" style="width:240px;"><img src="home-kk.png" alt=""></div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>8</span></div>
+</section>
+
+<!-- 9. Metric -->
+<section class="slide">
+  <p class="kicker">Метрика</p>
+  <h1>Успех: школьник сам называет организацию в Актобе, куда обратится</h1>
+  <div class="row" style="gap:28px;">
+    <div class="col grow" style="gap:16px;">
+      <div class="card">
+        <p><b>Метрика:</b> доля школьников, которые без подсказки называют конкретную организацию в Актобе, куда обратятся по своей профессии в ближайшие 7 дней.</p>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+        <div class="card"><p class="small muted">Сейчас</p><div class="big">1 из 3</div><p class="small">по интервью</p></div>
+        <div class="card lime"><p class="small">Цель</p><div class="big">3 из 3</div><p class="small">после Qadam</p></div>
+      </div>
+      <div class="card">
+        <p class="small"><b>Как меряем:</b> один и тот же вопрос до и после; форма наблюдателя /test считает время, успех и SUS.</p>
+        <p class="small" style="margin-top:8px;"><b>Статус:</b> тесты с пользователями из сегмента — по протоколу, результаты вносятся в журнал docs/USER-TESTING-JOURNAL.md.</p>
+      </div>
+    </div>
+    <div class="col" style="width:360px; gap:10px;">
+      <p class="small muted" style="font-weight:700;">Цепочка результата</p>
+      <div class="card" style="padding:14px 18px;"><b>Каталог и проба</b></div>
+      <div style="text-align:center; font-size:24px; line-height:1;">↓</div>
+      <div class="card" style="padding:14px 18px;"><b>Сообщение отправлено</b></div>
+      <div style="text-align:center; font-size:24px; line-height:1;">↓</div>
+      <div class="card dark" style="padding:14px 18px;"><b>Школьник знает организацию</b></div>
+      <div style="text-align:center; font-size:24px; line-height:1;">↓</div>
+      <div class="card" style="padding:14px 18px;"><b>Разговор состоялся</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе</span><span>9</span></div>
+</section>
+
+<!-- 10. Analogs and implementation -->
+<section class="slide">
+  <p class="kicker">Аналоги и внедрение · стадия: прототип</p>
+  <h1>Сервиса проб у работодателей Актобе для школьников мы не нашли</h1>
+  <div class="row" style="gap:26px;">
+    <div class="col" style="width:520px; gap:10px;">
+      <table class="small">
+        <tr><td><b>Enbek «Моя первая работа»</b></td><td>оплачиваемая работа с 14 лет: найм, не проба</td></tr>
+        <tr><td><b>Мансап компасы</b></td><td>профтест 7–9 классов без работодателей</td></tr>
+        <tr><td><b>Astana Tourism</b></td><td>офлайн-экскурсии только в Астане</td></tr>
+        <tr><td><b>Tech Orda</b></td><td>18–45 лет</td></tr>
+        <tr><td><b>hh.kz</b></td><td>вакансии</td></tr>
+      </table>
+      <div class="card dark" style="padding:12px 18px;"><p class="small"><b style="color:var(--lime);">Qadam:</b> действие школьника 12–17 лет в адрес местной организации + совет наставника, который меняет план.</p></div>
+      <p class="src">Поиск 14.12.2026, не полный обзор рынка.</p>
+    </div>
+    <div class="col grow" style="gap:10px;">
+      <div class="card" style="padding:12px 18px;">
+        <p class="small"><b>Стоимость:</b> хостинг 0 ₸ (GitHub Pages); проверка каталога 4 ч/мес × 3 000 ₸ = 12 000 ₸ в месяц, ≈400 ₸ на участника при 30 участниках. Платит организатор профориентации (гипотеза).</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <p class="small"><b>Кандидаты в партнёры:</b> школьный профориентатор, молодёжные программы акимата (Управление внутренней политики). Контакт ещё не состоялся.</p>
+      </div>
+      <div class="card lime" style="padding:12px 18px;">
+        <p class="small" style="font-weight:800; margin-bottom:4px;">Пилот 30 дней · цель: 24 из 30 назовут организацию</p>
+        <p class="small"><b>1–7:</b> согласовать формат со школой, обновить контакты<br><b>8–14:</b> два раунда тестов (рус/каз)<br><b>15–23:</b> пригласить 30 школьников<br><b>24–30:</b> замер «до/после», проверка, состоялся ли разговор</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Qadam · Ақтөбе · hinabaina.github.io/qadam-aktobe</span><span>10</span></div>
+</section>
+
+</body>
+</html>
