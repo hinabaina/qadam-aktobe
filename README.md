@@ -4,7 +4,7 @@
 
 **Живая версия:** https://hinabaina.github.io/qadam-aktobe/ (без регистрации, РУС/ҚАЗ, телефон).
 **Код:** репозиторий команды и публичное зеркало https://github.com/hinabaina/qadam-aktobe.
-**Презентация:** [docs/Qadam-presentation.pdf](docs/Qadam-presentation.pdf) · **Видео сценария (67 с):** [docs/demo.mp4](docs/demo.mp4) · **Журнал интервью:** [docs/INTERVIEWS.md](docs/INTERVIEWS.md) · **Журнал тестирования:** [docs/USER-TESTING-JOURNAL.md](docs/USER-TESTING-JOURNAL.md)
+**Презентация:** [docs/Qadam-presentation.pdf](docs/Qadam-presentation.pdf) · **Видео с озвучкой (86 с):** [docs/demo.mp4](docs/demo.mp4) · **Журнал интервью:** [docs/INTERVIEWS.md](docs/INTERVIEWS.md) · **Журнал тестирования:** [docs/USER-TESTING-JOURNAL.md](docs/USER-TESTING-JOURNAL.md)
 
 ## Место и пользователь
 
