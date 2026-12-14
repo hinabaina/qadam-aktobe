@@ -1,0 +1,142 @@
+.shell {
+  width: min(100% - 2rem, 48rem);
+  margin: auto;
+  padding-bottom: 3rem;
+}
+.bar,
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 0;
+}
+.hero,
+.panel,
+.sheet {
+  border-radius: 1.25rem;
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+.hero {
+  background: var(--ink);
+  color: white;
+  display: grid;
+  gap: 1rem;
+}
+.hero span {
+  font-size: 0.85rem;
+  font-weight: 750;
+  color: var(--lime);
+}
+.hero p {
+  color: #e1ebe5;
+  max-width: 52ch;
+}
+.panel,
+.sheet {
+  background: white;
+  border: 1px solid var(--rule);
+  display: grid;
+  gap: 1.4rem;
+}
+.panel legend {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+.grid,
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.panel label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 740;
+}
+.panel .option,
+.actions button {
+  border-radius: 0.75rem;
+  border: 1px solid var(--rule);
+  padding: 0.75rem;
+  min-height: 48px;
+}
+.panel .option {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.option:has(:checked) {
+  background: #eef8de;
+  border-color: #658b42;
+}
+.brief {
+  background: var(--subtle);
+  border-left: 4px solid #59843e;
+  border-radius: 0.5rem;
+  padding: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.panel textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.primary {
+  justify-content: center;
+  color: var(--lime);
+  background: var(--ink);
+  padding: 0.9rem;
+  border-radius: 0.75rem;
+}
+.sheet {
+  overflow-wrap: anywhere;
+  border-top: 5px solid var(--accent);
+}
+.sheet section p {
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+}
+.footer button,
+.panel button,
+.panel a,
+.bar button {
+  min-height: 44px;
+}
+.footer button {
+  margin-right: 0.7rem;
+  text-decoration: underline;
+}
+.panel a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 380px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .shell {
+    width: 100%;
+    padding: 0;
+  }
+  .shell > :not(.sheet) {
+    display: none;
+  }
+  .sheet {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .sheet section {
+    margin-top: 1rem;
+    break-inside: avoid;
+  }
+  .sheet small {
+    margin-bottom: 1rem;
+  }
+}

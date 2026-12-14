@@ -1,0 +1,105 @@
+.shell {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 clamp(18px, 4vw, 48px) 64px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(28px, 6vw, 64px);
+}
+.intro {
+  max-width: 64ch;
+  margin: 16px 0 28px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.filters label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+  align-items: start;
+  margin: 16px 0;
+}
+.card {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.card h2 {
+  font-size: 1.45rem;
+}
+.sector {
+  background: var(--subtle);
+  border-radius: 20px;
+  justify-self: start;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.card a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card details {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.card summary {
+  font-weight: 750;
+}
+.card details p {
+  margin: 12px 0;
+}
+@media (max-width: 580px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+.handoff {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--subtle);
+  margin-bottom: 24px;
+}
+.handoff > button,
+.handoff > a {
+  justify-self: start;
+}
+.handoff label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+.letter {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  background: white;
+  border-radius: 10px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
