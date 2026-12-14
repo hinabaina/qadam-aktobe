@@ -25,8 +25,8 @@ const tasks = [
   "Подготовь сообщение этому месту и отметь, что отправил(а)",
   "Сделай мини-пробу и создай ссылку для наставника",
 ];
-const blank = (): Session => ({
-  code: "",
+const blank = (n = 1): Session => ({
+  code: "У" + n,
   role: "",
   lang: "ru",
   device: "",
@@ -38,7 +38,7 @@ const blank = (): Session => ({
 
 export default function Observer() {
   const { t, i } = useT();
-  const [s, setS] = useState<Session>(blank);
+  const [s, setS] = useState<Session>(() => blank());
   const [saved, setSaved] = useState<Session[]>([]);
   const [timer, setTimer] = useState<{ task: number; start: number } | null>(null);
   const [copied, setCopied] = useState(false);
@@ -46,7 +46,11 @@ export default function Observer() {
   useEffect(() => {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-      if (Array.isArray(raw)) queueMicrotask(() => setSaved(raw));
+      if (Array.isArray(raw))
+        queueMicrotask(() => {
+          setSaved(raw);
+          setS((x) => (x.role || x.before ? x : blank(raw.length + 1)));
+        });
     } catch {}
   }, []);
 
@@ -87,7 +91,7 @@ export default function Observer() {
       <section className="card stack">
         <h2 className="h3">1. {t("Участник", "Қатысушы")}</h2>
         <div className="grid two">
-          <label className="field"><span>{t("Код (без имени)", "Код (атсыз)")}</span><input type="text" value={s.code} maxLength={10} onChange={(e) => set({ code: e.target.value })} placeholder="У1" /></label>
+          <label className="field"><span>{t("Номер участника вместо имени", "Аттың орнына қатысушы нөмірі")}</span><small className="muted" style={{ display: "block", fontWeight: 600, marginBottom: 6 }}>{t("У1, У2, У3… Имя не пишем: журнал публичный", "У1, У2, У3… Атын жазбаймыз: журнал ашық")}</small><input type="text" value={s.code} maxLength={10} onChange={(e) => set({ code: e.target.value })} placeholder="У1" /></label>
           <label className="field"><span>{t("Роль и возраст", "Рөлі мен жасы")}</span><input type="text" value={s.role} maxLength={60} onChange={(e) => set({ role: e.target.value })} placeholder={t("школьник, 15 лет, 9 класс", "оқушы, 15 жас, 9 сынып")} /></label>
           <label className="field"><span>{t("Язык интерфейса", "Интерфейс тілі")}</span>
             <select value={s.lang} onChange={(e) => set({ lang: e.target.value })}><option value="ru">ru</option><option value="kk">kk</option></select>
@@ -165,7 +169,7 @@ export default function Observer() {
             try {
               localStorage.setItem(KEY, JSON.stringify(next));
             } catch {}
-            setS(blank());
+            setS(blank(next.length + 1));
           }}
         >
           <Check size={18} aria-hidden />{t("Сохранить участника", "Қатысушыны сақтау")}
