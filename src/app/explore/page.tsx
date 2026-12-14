@@ -29,6 +29,8 @@ function Explore() {
   const [sphere, setSphere] = useState<string>(params.get("s") ?? "");
   const [kind, setKind] = useState<Kind | "">("");
   const [q, setQ] = useState("");
+  // A school curator asked for "places in Aktobe where you can really come": keep only places with an address.
+  const [visit, setVisit] = useState(false);
 
   const list = useMemo(() => {
     let rows: { o: Opportunity; points: number; reasons: Reason[] }[];
@@ -41,9 +43,10 @@ function Explore() {
     return rows.filter(
       ({ o }) =>
         (!kind || o.kind === kind) &&
+        (!visit || !!o.address) &&
         words.every((w) => [...o.name, ...o.what, sphereById(o.sphere)?.name[i] ?? ""].join(" ").toLowerCase().includes(w)),
     );
-  }, [answers, sphere, kind, q, i]);
+  }, [answers, sphere, kind, q, i, visit]);
 
   const usedKinds = [...new Set(opportunities.map((o) => o.kind))];
   const focus = sphere ? sphereById(sphere) : null;
@@ -107,6 +110,10 @@ function Explore() {
             </label>
           ))}
         </div>
+        <label className="check">
+          <input type="checkbox" checked={visit} onChange={(e) => setVisit(e.target.checked)} />
+          {t("Только места, куда можно прийти лично (есть адрес)", "Тек жеке баруға болатын орындар (мекенжайы бар)")}
+        </label>
         <input
           type="search"
           value={q}
