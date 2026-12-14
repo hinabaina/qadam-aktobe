@@ -93,7 +93,13 @@ export function hashParam(hash: string, key: string) {
 
 /** Simple check for phone numbers, emails and long digit runs in free text. */
 export function personalData(text: string) {
-  return /(\+?\d[\d\s()-]{8,}\d)|([\w.+-]+@[\w-]+\.[\w.]+)|(\b\d{12}\b)/.test(text);
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(text) || /(^|\D)\d{12}(\D|$)/.test(text)) return true;
+  // A Kazakhstan phone: 10–11 digits starting with 7 or 8, possibly split by spaces, brackets or dashes.
+  for (const run of [...(text.match(/\+?\d[\d\s()-]*\d/g) ?? []), ...(text.match(/\d{10,11}/g) ?? [])]) {
+    const d = run.replace(/\D/g, "");
+    if ((d.length === 11 && /^[78]7/.test(d)) || (d.length === 10 && d[0] === "7")) return true;
+  }
+  return false;
 }
 
 export const newId = () =>

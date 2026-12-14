@@ -90,7 +90,7 @@ export function setStatus(s: State, id: string, status: Status, now = Date.now()
 
 /** Applies a mentor reply opened from a link. Unknown ids become a new item. */
 export function applyReply(s: State, r: Reply, sphere = "custom", now = Date.now()): State {
-  const known = s.items.find((i) => i.kind === "mentor" && i.work?.id === r.id);
+  const known = s.items.find((i) => i.kind === "mentor" && (i.work?.id === r.id || i.id === "r" + r.id));
   if (known)
     return {
       ...s,

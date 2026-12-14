@@ -178,3 +178,18 @@ test("the message names the student's interest, not the place's main field", () 
   assert.equal(topicFor(ems, base), "medicine");
   assert.equal(topicFor(ems, null), "public_service_law");
 });
+
+test("number lists are not mistaken for phones; real phones and IIN are", () => {
+  for (const ok of ["200 300 400 5 10", "Расходы 1500 2500 3500 4500", "14.12.2026 в 15:00", "0 1 2 3 4 5 6 7 8 9"])
+    assert.equal(personalData(ok), false, ok);
+  for (const bad of ["+7 (701) 234-56-78", "87012345678", "7012345678", "ИИН 090101500123", "a.b@mail.kz", "2 87012345678"])
+    assert.equal(personalData(bad), true, bad);
+});
+
+test("the same reply opened twice does not duplicate the plan item", () => {
+  const r = { v: 1, id: "q1", k: 1, m: false };
+  const once = applyReply(empty(), r, "it");
+  const twice = applyReply(once, { ...r, m: true }, "it");
+  assert.equal(twice.items.length, 1);
+  assert.equal(twice.items[0].status, "agreed");
+});

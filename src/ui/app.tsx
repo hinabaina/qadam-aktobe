@@ -43,6 +43,12 @@ export function update(fn: (s: State) => State) {
   listeners.forEach((l) => l());
 }
 
+const noop = () => () => {};
+/** False during the first (static HTML) render, true once the browser state is readable. */
+export function useHydrated() {
+  return useSyncExternalStore(noop, () => true, () => false);
+}
+
 export function useApp() {
   return useSyncExternalStore(subscribe, read, () => server);
 }

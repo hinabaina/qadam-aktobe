@@ -20,17 +20,23 @@ export default function Plan() {
   const [now] = useState(() => Date.now());
 
   useEffect(() => {
-    const raw = hashParam(location.hash, "r");
-    if (!raw) return;
-    const r = decodeReply(raw);
-    const s = hashParam(location.hash, "s") ?? "custom";
-    queueMicrotask(() => {
-      if (r) {
-        update((st) => applyReply(st, r, sphereById(s) ? s : "custom"));
-        setGot(true);
-      } else setBad(true);
-    });
-    history.replaceState(null, "", location.pathname);
+    const take = () => {
+      const raw = hashParam(location.hash, "r");
+      if (!raw) return;
+      const r = decodeReply(raw);
+      const s = hashParam(location.hash, "s") ?? "custom";
+      queueMicrotask(() => {
+        if (r) {
+          update((st) => applyReply(st, r, sphereById(s) ? s : "custom"));
+          setGot(true);
+          setBad(false);
+        } else setBad(true);
+      });
+      history.replaceState(null, "", location.pathname);
+    };
+    take();
+    addEventListener("hashchange", take);
+    return () => removeEventListener("hashchange", take);
   }, []);
 
   const sum = summary(app);
@@ -103,12 +109,22 @@ export default function Plan() {
   );
 }
 
+const months = [
+  ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+  ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"],
+];
+/** Day and month in Aktobe time (UTC+5) without relying on the browser's locale data. */
+function dayMonth(ms: number, i: number) {
+  const d = new Date(ms + 5 * 3600000);
+  return i ? `${months[1][d.getUTCMonth()]} ${d.getUTCDate()}` : `${d.getUTCDate()} ${months[0][d.getUTCMonth()]}`;
+}
+
 function ItemCard({ item }: { item: Item }) {
   const { t, i } = useT();
   const o = item.opp ? oppById(item.opp) : null;
   const s = sphereById(item.sphere);
   const title = o ? o.name[i] : item.work ? item.work.t : t("Совет наставника", "Тәлімгер кеңесі");
-  const date = new Date(item.due).toLocaleDateString(i ? "kk-KZ" : "ru-RU", { day: "numeric", month: "long", timeZone: "Asia/Aqtobe" });
+  const date = dayMonth(item.due, i);
   const r = item.reply;
   const next = r
     ? [
