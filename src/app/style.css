@@ -186,3 +186,7 @@ textarea { min-height: 96px; resize: vertical; }
 .grid > * { min-width: 0; }
 .tile span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 @media (max-width: 899px) { .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.scale .choice span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 100%; min-height: 46px; padding: 6px 2px; text-align: center; }
+.scale .choice b { font-size: 1.1rem; }
+.scale-legend { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-top: 4px; }
