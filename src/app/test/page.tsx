@@ -172,6 +172,15 @@ export default function Observer() {
         </p>
       </section>
 
+      <section className="card warn stack" role="note">
+        <h2 className="h3">{t("Эту страницу участнику не отправляй", "Бұл бетті қатысушыға жіберме")}</h2>
+        <p style={{ color: "var(--ink)" }}>
+          {t("Она только для тебя. Другу отправь ссылку на сам сайт: ", "Ол тек саған арналған. Досыңа сайттың өзінің сілтемесін жібер: ")}
+          <b>hinabaina.github.io/qadam-aktobe</b>
+          {t(" — кнопкой «Отправить ссылку участнику в WhatsApp» ниже. Вопросы здесь ты задаёшь ему сам, вслух.", " — төмендегі «Қатысушыға WhatsApp-та сілтеме жіберу» батырмасымен. Мұндағы сұрақтарды оған өзің дауыстап қоясың.")}
+        </p>
+      </section>
+
       <section className="card dark stack">
         <h2 className="h3">{t("Порядок за 7 шагов", "7 қадамдық тәртіп")}</h2>
         <ol className="stack small" style={{ paddingLeft: 20, color: "#d6e4de" }}>
